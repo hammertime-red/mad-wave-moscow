@@ -1,0 +1,1561 @@
+<!doctype html>
+<!-- Быстрый набросок: ТОЛЬКО первый экран (герой). Варианты: hero-poster.html (v3, тёмный постер),
+     hero-lanes.html (v4, дорожки с data-peek). Этот файл — v7, по референсу Ace Tennis (правки пользователя):
+     фото во весь экран; тёмная glass-подложка меню с размытием и hover-чипом; слева логотип заказчика
+     и ссылки, справа «Контакты» с иконкой и гамбургер; левый блок прижат к низу, панель «Календарь
+     мероприятий» — к верху; в белых плашках этапов полупрозрачные украшения (номер дорожки, пунктир
+     каната); внизу пять преимуществ — активное подсвечено, красная черта на линии ездит по таймеру
+     и при наведении; белая кнопка на hover заливается красной волной от круга со стрелкой, текст статичный.
+     kind: place; главное действие «Зарегистрироваться» → swim4you.ru (кнопка в герое). -->
+<html lang="ru" data-type="place" data-radius="round" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAD WAVE Москва — соревнования по плаванию для юных пловцов</title>
+<meta name="description" content="Плавательный турнир для детей-любителей и их родителей: четыре этапа 2027 года в ДС «Янтарь», регистрация на swim4you.ru.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MAD WAVE Москва — соревнования по плаванию для юных пловцов">
+<meta property="og:description" content="Четыре этапа 2027 года в ДС «Янтарь». Регистрация на swim4you.ru.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1D2255">
+<!-- <link rel="canonical" href="https://[домен заказчика]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="preload" href="assets/fonts/TacticSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/TacticSans-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Roboto.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face { font-family: "Tactic Sans"; src: url("assets/fonts/TacticSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tactic Sans"; src: url("assets/fonts/TacticSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tactic Sans"; src: url("assets/fonts/TacticSans-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tactic Sans"; src: url("assets/fonts/TacticSans-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Magistral Cond"; src: url("assets/fonts/MagistralCond-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("assets/fonts/Roboto.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("assets/fonts/Roboto-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+:root {
+  --p-bg: #ffffff; --p-surface: #e9f0f7; --p-ink: #1d2255; --p-muted: #5c648a;
+  --p-accent: #d33733; --p-accent-ink: #ffffff; --p-action: #d33733; --p-action-ink: #ffffff;
+  --p-inv-bg: #1d2255; --p-inv-surface: #293061; --p-inv-ink: #ffffff; --p-inv-muted: #a0a5bd;
+  --p-inv-accent: #d33733; --p-inv-accent-ink: #ffffff; --p-inv-action: #d33733; --p-inv-action-ink: #ffffff;
+  --font-display: "Tactic Sans", "Magistral Cond", "Arial Narrow", sans-serif;
+  --font-text: "Roboto", Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+}
+
+/* Фото во весь экран. */
+:root[data-type="place"] .mw { min-height: 100svh; background: var(--p-inv-bg); padding: 0; }
+.mw__frame { position: relative; height: 100svh; overflow: hidden; background: var(--p-inv-bg); }
+.mw__media { display: contents; }
+.mw__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.mw__scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10, 14, 34, .76) 0%, rgba(10, 14, 34, .5) 42%, rgba(10, 14, 34, 0) 70%) 0 0 / 100% 100% no-repeat, linear-gradient(180deg, rgba(10, 14, 34, .42) 0%, rgba(10, 14, 34, 0) 100%) 0 0 / 100% 28% no-repeat, linear-gradient(0deg, rgba(8, 11, 26, .9) 0%, rgba(8, 11, 26, .6) 48%, rgba(8, 11, 26, 0) 100%) 0 100% / 100% 40% no-repeat; }
+
+/* Навигация: тёмная подложка с размытием; hover — светлый чип на ссылке, без китовой линии. */
+:root[data-type="place"] .mw-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; background: none; }
+:root[data-type="place"] .mw-nav .mw-nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: none; height: auto; margin: 0; padding: 26px 56px; }
+.mw-nav__left, .mw-nav__right { display: flex; align-items: center; gap: 14px; }
+.mw-logo { display: block; height: 46px; }
+.mw-logo img { display: block; height: 46px; width: auto; }
+:root[data-type="place"] .mw-nav .mw-links { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(8, 11, 26, .74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+:root[data-type="place"] .mw-nav .mw-links .nav__link { display: inline-block; padding: 10px 15px; border-radius: 999px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s; }
+:root[data-type="place"] .mw-nav .mw-links .nav__link::before, :root[data-type="place"] .mw-nav .mw-links .nav__link::after { display: none; }
+:root[data-type="place"] .mw-nav .mw-links .nav__link:hover, :root[data-type="place"] .mw-nav .mw-links .nav__item:hover > .nav__link { background: rgba(255, 255, 255, .2); text-decoration: none; }
+:root[data-type="place"] .mw-nav .mw-links .nav__link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+:root[data-type="place"] .mw-nav .mw-burger { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(8, 11, 26, .74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; cursor: pointer; transition: background-color .25s; }
+:root[data-type="place"] .mw-nav .mw-burger:hover { background: var(--accent); }
+:root[data-type="place"] .mw-nav .mw-burger:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.mw-burger path { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.mw-burger path:first-child { transform-box: fill-box; transform-origin: left center; }
+.mw-burger path:last-child { transform-box: fill-box; transform-origin: right center; }
+.mw-burger:hover path { transform: scaleX(.6); }
+:root[data-type="place"] .mw-nav .skip-link { color: var(--ink); }
+
+/* Кнопки. Текст статичный. Белая: на hover от круга со стрелкой идёт красная волна (SVG с волнистым
+   краем), подпись белеет, круг становится navy и поворачивается; шаг и press — motion-слой. */
+.mw-btn { display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 8px 8px 8px 24px; border: 0; border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-decoration: none; }
+.mw-btn--light { position: relative; overflow: hidden; background: #fff; color: var(--ink); }
+.mw-btn__wave { position: absolute; top: 0; left: 0; width: 160%; max-width: none; height: 100%; z-index: 2; transform: translateX(100%); transition: transform .65s cubic-bezier(.45, 0, .2, 1); pointer-events: none; }
+.mw-btn__wave path { fill: var(--accent); }
+.mw-btn--light:hover .mw-btn__wave { transform: translateX(-33.6%); }
+.mw-btn--light > .mw-btn__label { position: relative; z-index: 1; }
+/* Белый слой подписи, обрезанный той же волной (clipPath с тем же контуром и тем же сдвигом):
+   буквы белеют ровно там, где прошла заливка, и нигде не пропадают на белом. */
+.mw-btn__white { position: absolute; inset: 0; z-index: 3; clip-path: url(#mw-wave-clip); pointer-events: none; }
+.mw-btn__white .mw-btn__label { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); color: #fff; }
+.mw-btn__defs { position: absolute; width: 0; height: 0; }
+.mw-btn__wave-shape { transition: transform .65s cubic-bezier(.45, 0, .2, 1); }
+.mw-btn--light:hover ~ .mw-btn__defs .mw-btn__wave-shape { transform: translateX(-2.1376px); }
+.mw-btn__orb { position: relative; z-index: 4; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.mw-btn--light:hover .mw-btn__orb { transform: rotate(-45deg); }
+.mw-btn__orb svg { transition: transform .3s; }
+.mw-btn--light:hover .mw-btn__orb svg { transform: scale(1.25); }
+.mw-btn--ghost { background: rgba(8, 11, 26, .74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; padding: 0 22px; transition: background-color .25s; }
+.mw-btn--ghost:hover { background: rgba(255, 255, 255, .18); }
+.mw-btn--ghost .mw-btn__arrow { transition: transform .3s; }
+.mw-btn--ghost:hover .mw-btn__arrow { transform: translateX(3px); }
+.mw-nav .mw-btn--ghost { height: 46px; padding: 0 20px; gap: 10px; font-size: 12px; }
+.mw-nav .mw-btn--ghost svg:first-child { width: 17px; height: 17px; }
+
+/* Контент: левый блок прижат к низу (с отступом над полосой), панель — к верху, как в референсе. */
+:root[data-type="place"] .mw__content { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: space-between; gap: 48px; height: 100%; padding: 100px 56px 190px; }
+.mw__left { align-self: flex-end; }
+.mw-kicker { margin: 0 0 18px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .22em; text-transform: uppercase; }
+:root[data-type="place"] .mw__content h1 { margin: 0; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -0.02em; }
+.mw-plate { display: inline-block; background: var(--accent); color: #fff; padding: 0 .16em .02em; }
+.mw-sub { margin: 18px 0 26px; max-width: 46ch; color: rgba(255, 255, 255, .9); font-size: 16px; line-height: 1.55; }
+.mw-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* Правая панель «Календарь мероприятий»: заголовок + «Подробнее»; белые плашки этапов
+   (дата + бейдж; день — пунктир каната — место) с полупрозрачным номером дорожки внутри. */
+.mw-panel { align-self: flex-start; flex: none; width: 440px; padding: 20px; border-radius: 18px; background: rgba(13, 18, 40, .6); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; }
+.mw-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 30px; }
+.mw-panel__title { margin: 0; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: .04em; }
+.mw-panel__more { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-decoration: none; transition: background-color .25s; }
+.mw-panel__more:hover { background: rgba(255, 255, 255, .28); }
+.mw-panel__more svg { transition: transform .3s; }
+.mw-panel__more:hover svg { transform: translateX(3px); }
+.mw-panel__track { display: block; }
+.mw-stage { position: relative; overflow: hidden; margin-top: 10px; padding: 14px 16px; border-radius: 14px; background: #fff; color: var(--ink); }
+.mw-stage__ghost { position: absolute; right: 12px; bottom: -6px; font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 78px; line-height: .8; letter-spacing: -0.04em; color: rgba(29, 34, 85, .07); pointer-events: none; user-select: none; }
+.mw-stage__head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mw-stage__date { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.mw-stage__badge { flex: none; padding: 6px 11px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.mw-stage__row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.mw-stage__cell { display: flex; flex-direction: column; gap: 4px; }
+.mw-stage__cell--end { align-items: flex-end; text-align: right; }
+.mw-stage__label { color: var(--muted); font-size: 10px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; }
+.mw-stage__value { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.mw-stage__lane { flex: 1; min-width: 16px; height: 0; margin: 0 2px 5px; border-top: 2px dashed rgba(29, 34, 85, .2); }
+/* Ближайший этап: лёгкий красный фон, красная планка слева и подпись «Ближайший старт» (её добавляет скрипт). */
+.mw-stage.is-next { background: #fff4f3; }
+.mw-stage.is-next::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.mw-stage__next { margin-left: auto; font-family: var(--font-display); font-weight: 700; font-size: 10px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in oklab, var(--accent) 84%, var(--ink)); white-space: nowrap; }
+
+/* Нижняя полоса: пять преимуществ в две строки; активный пункт подсвечен, остальные полупрозрачны;
+   красная черта лежит на линии над активным пунктом и ездит по таймеру и при наведении. */
+.mw-features { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin: 0; padding: 26px 56px 30px; list-style: none; border-top: 1px solid rgba(255, 255, 255, .3); }
+.mw-features__dash { position: absolute; top: -2px; left: 0; width: 72px; height: 3px; background: var(--accent); transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.mw-features li { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 170px; color: #fff; font-size: 14px; line-height: 1.5; opacity: .45; transition: opacity .45s; }
+.mw-features li.is-on { opacity: 1; }
+.mw-features li svg { width: 18px; height: 18px; color: #fff; }
+
+/* Слайд-меню: выезжает справа, остальная страница затемняется и размывается. */
+.mw-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(8, 11, 26, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .45s; }
+.mw-menu-open .mw-backdrop { opacity: 1; }
+.mw-menu { position: fixed; top: 0; right: 0; bottom: 0; z-index: 11; display: flex; flex-direction: column; width: min(460px, 100vw); padding: 28px 40px 32px; background: var(--p-inv-bg); border-left: 4px solid var(--accent); transform: translateX(104%); transition: transform .5s cubic-bezier(.22, 1, .36, 1); overflow-y: auto; }
+.mw-menu-open .mw-menu { transform: translateX(0); }
+.mw-menu[hidden], .mw-backdrop[hidden] { display: none; }
+.mw-menu-open, .mw-menu-open body { overflow: hidden; }
+.mw-menu__head { display: flex; align-items: center; justify-content: space-between; }
+.mw-menu__logo { display: block; height: 46px; width: auto; }
+.mw-menu__close { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; transition: background-color .25s, transform .3s; }
+.mw-menu__close:hover { background: var(--accent); transform: rotate(90deg); }
+.mw-menu__kicker { margin: 28px 0 6px; color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .22em; text-transform: uppercase; }
+.mw-menu__nav { display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, .14); }
+.mw-menu__link { display: flex; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; text-decoration: none; transition: color .25s, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.mw-menu__link:hover { color: var(--accent); transform: translateX(8px); }
+.mw-menu__no { flex: none; width: 24px; font-size: 12px; font-style: italic; letter-spacing: .06em; color: var(--accent); }
+.mw-menu__cta { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 22px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: background-color .25s; }
+.mw-menu__cta:hover { background: color-mix(in oklab, var(--accent) 86%, var(--ink)); }
+.mw-menu__contacts { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; color: rgba(255, 255, 255, .82); font-size: 14px; line-height: 1.5; }
+.mw-menu__contacts p { margin: 0; }
+.mw-menu__contacts a { color: #fff; font-family: var(--font-display); font-weight: 700; letter-spacing: .03em; text-decoration: none; }
+.mw-menu__contacts a:hover { color: var(--accent); }
+.mw-menu__legal { margin-top: auto; padding-top: 18px; }
+.mw-menu__legal a { color: rgba(255, 255, 255, .62); font-size: 12px; text-decoration: none; }
+.mw-menu__legal a:hover { color: #fff; }
+.mw-menu-open .mw-menu__link { animation: mw-rise .5s cubic-bezier(.22, 1, .36, 1) both; }
+.mw-menu-open .mw-menu__link:nth-child(1) { animation-delay: .10s; }
+.mw-menu-open .mw-menu__link:nth-child(2) { animation-delay: .14s; }
+.mw-menu-open .mw-menu__link:nth-child(3) { animation-delay: .18s; }
+.mw-menu-open .mw-menu__link:nth-child(4) { animation-delay: .22s; }
+.mw-menu-open .mw-menu__link:nth-child(5) { animation-delay: .26s; }
+.mw-menu-open .mw-menu__link:nth-child(6) { animation-delay: .30s; }
+.mw-menu-open .mw-menu__link:nth-child(7) { animation-delay: .34s; }
+.mw-menu-open .mw-menu__link:nth-child(8) { animation-delay: .38s; }
+
+/* Каскад ссылок слайд-меню при открытии. Вход героя делает motion-слой (motion.js enter()):
+   слова поднимаются из масок по строкам, панель и кадр «усаживаются». */
+@keyframes mw-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Два дивизиона: два блока с фоновым изображением. Заголовок, подпись и текст — внутри блока;
+   в левом блоке контент слева, в правом — справа. Слоты под фото заказчика: раскомментировать --dv-img
+   и положить файлы assets/img/divisions/amateurs.jpg («MAD WAVE Москва») и assets/img/divisions/pro.jpg
+   («MAD WAVE ПРО Москва»). Пока файлов нет — плоский navy; поверх изображения — затемнение под белый текст.
+   Декор: красная плашка в заголовке, красная черта, пунктир «каната» сверху, призрачное слово в углу.
+   Hover: блок приподнимается, изображение приближается, черта вытягивается. Появление: блоки всплывают
+   при входе секции в экран (только с JS; при reduced motion — сразу видимы). */
+main > section.dv { height: auto; padding: 96px 0 64px; background: var(--bg); }
+.dv .wrap { width: 100%; max-width: none; height: auto; padding: 0 56px; }
+.dv .wrap > *, .cal .wrap > * { flex-shrink: 0; }
+.dv__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.dv__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dv-card__media { position: relative; isolation: isolate; container-type: inline-size; display: flex; min-height: 620px; padding: 48px; border-radius: 14px; overflow: hidden; background: var(--dv-bg, var(--p-inv-bg)); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.dv-card--pro .dv-card__media { justify-content: flex-end; text-align: right; }
+.dv-card__media::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--dv-img, none); background-size: cover; background-position: center; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.dv-card__media::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 14, 34, .84) 0%, rgba(10, 14, 34, .5) 55%, rgba(10, 14, 34, .22) 100%); }
+.dv-card--pro .dv-card__media::after { background: linear-gradient(270deg, rgba(10, 14, 34, .84) 0%, rgba(10, 14, 34, .5) 55%, rgba(10, 14, 34, .22) 100%); }
+.dv-card--amateurs { --dv-bg: var(--p-inv-bg); /* --dv-img: url("assets/img/divisions/amateurs.jpg"); */ }
+.dv-card--pro { --dv-bg: #293061; /* --dv-img: url("assets/img/divisions/pro.jpg"); */ }
+.dv-card__body { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; max-width: 440px; }
+.dv-card--pro .dv-card__body { align-items: flex-end; }
+.dv-card__label { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.dv-card--pro .dv-card__label { flex-direction: row-reverse; }
+.dv-card__label i { font-style: italic; letter-spacing: .06em; color: #ff6b66; }
+.dv-card__title { margin: 0; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; }
+.dv-card__plate { display: inline-block; background: var(--accent); color: #fff; padding: 0 .16em .02em; }
+.dv-card__bar { display: block; width: 44px; height: 3px; margin: auto 0 22px; background: var(--accent); transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+.dv-card--pro .dv-card__bar { margin-left: auto; }
+.dv-card__text { margin: 0; color: rgba(255, 255, 255, .92); font-size: 17px; line-height: 1.6; }
+.dv-card__link { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .55); text-underline-offset: 4px; transition: text-decoration-color .25s; }
+.dv-card__link:hover { text-decoration-color: #fff; }
+.dv-card__lane { position: absolute; z-index: 0; top: 26px; left: 48px; right: 48px; height: 0; border-top: 2px dashed rgba(255, 255, 255, .2); pointer-events: none; }
+.dv-card__ghost { position: absolute; z-index: 0; right: 24px; bottom: 18px; font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: min(130px, calc((100cqi - 48px) / 6.23)); line-height: .9; letter-spacing: -0.04em; text-transform: uppercase; color: rgba(255, 255, 255, .07); white-space: nowrap; pointer-events: none; user-select: none; }
+.dv-card--pro .dv-card__ghost { right: auto; left: 24px; }
+/* маска из полупрозрачных точек в шахматном порядке («чешуя»): плотнее в дальнем от текста углу, к тексту растворяется */
+.dv-card__dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, .28) 1.2px, transparent 1.8px), radial-gradient(circle at 6px 6px, rgba(255, 255, 255, .28) 1.2px, transparent 1.8px); background-size: 8px 8px; -webkit-mask-image: linear-gradient(115deg, transparent 20%, #000 94%); mask-image: linear-gradient(115deg, transparent 20%, #000 94%); }
+.dv-card--pro .dv-card__dots { -webkit-mask-image: linear-gradient(245deg, transparent 20%, #000 94%); mask-image: linear-gradient(245deg, transparent 20%, #000 94%); }
+.dv-card:hover .dv-card__media { transform: translateY(-2px); }
+.dv-card:hover .dv-card__media::before { transform: scale(1.03); }
+.dv-card:hover .dv-card__bar { width: 88px; }
+.dv-js .dv-card { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); }
+.dv-js .dv-card:nth-child(2) { transition-delay: .14s; }
+.dv-js .dv-card.is-in { opacity: 1; transform: none; }
+.dv-js .dv-card.is-in .dv-card__media::before { animation: dv-settle 1.4s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes dv-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@media (max-width: 1023px) { .dv .wrap { padding: 0 32px; } .dv-card__media { min-height: 520px; padding: 32px; } .dv-card__text { font-size: 16px; } .dv-card__lane { left: 32px; right: 32px; top: 18px; } }
+@media (max-width: 639px) { main > section.dv { padding: 64px 0; } .dv .wrap { padding: 0 20px; } .dv__grid { grid-template-columns: 1fr; gap: 20px; } .dv-card__media { min-height: 440px; padding: 28px 24px; } .dv-card__lane { left: 24px; right: 24px; top: 16px; } .dv-card__ghost { right: 16px; bottom: 12px; font-size: min(130px, calc((100cqi - 32px) / 6.23)); } .dv-card--pro .dv-card__ghost { left: 16px; } }
+
+/* Календарь: слайдер дат на пунктирной линии; активная дата — тёмная с красной чертой и красным указателем,
+   под ней — блок с информацией (меняется вместе с активной датой). */
+main > section.cal { height: auto; padding: 56px 0 96px; background: var(--bg); }
+.cal .wrap { width: 100%; max-width: none; height: auto; padding: 0 56px; }
+.cal__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
+.cal__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; }
+.cal__year { margin: 0; color: var(--accent); font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.01em; }
+.cal__slider { margin: 0 -56px; padding: 0 56px; scroll-padding-left: 56px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cal__slider::-webkit-scrollbar { display: none; }
+.cal__track { position: relative; display: flex; gap: 24px; padding-bottom: 14px; }
+.cal-tile { position: relative; z-index: 1; flex: 0 0 calc((100% - 72px) / 4); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 200px; padding: 28px; border: 0; border-radius: 14px; background: var(--p-surface); color: var(--ink); text-align: left; font-family: var(--font-display); cursor: pointer; scroll-snap-align: start; transition: background-color .3s, color .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.cal-tile:hover { transform: translateY(-2px); }
+.cal-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cal-tile::before { content: ""; position: absolute; top: 0; left: 28px; width: 56px; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+/* пунктир между плитками: рисуем мостик через зазор 24px на каждой плитке, чтобы линия не терялась при прокрутке */
+.cal-tile::after { content: ""; position: absolute; top: 100px; left: 100%; width: 24px; height: 0; border-top: 2px dashed rgba(29, 34, 85, .22); pointer-events: none; }
+.cal-tile:last-child::after { display: none; }
+.cal-tile.is-active { background: var(--ink); color: #fff; }
+.cal-tile.is-active::before { transform: scaleX(1); }
+.cal-tile__num { font-size: clamp(56px, 5.6vw, 84px); font-weight: 900; line-height: .9; letter-spacing: -0.03em; }
+.cal-tile__month { margin-top: 10px; font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.cal-tile__pointer { position: absolute; left: 50%; bottom: -12px; width: 24px; height: 12px; margin-left: -12px; background: var(--p-surface); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: background-color .3s; }
+.cal-tile.is-active .cal-tile__pointer { background: var(--accent); }
+.cal__info { margin-top: 12px; }
+.cal-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 36%); grid-template-areas: "rows aside" "action aside"; column-gap: 56px; padding: 36px 40px 40px; border-radius: 14px; background: var(--p-surface); }
+.cal-panel[hidden] { display: none; }
+.cal-rows { grid-area: rows; margin: 0; }
+.cal-rows > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(29, 34, 85, .12); }
+.cal-rows > div:last-child { border-bottom: 0; }
+.cal-rows dt { display: flex; align-items: center; gap: 10px; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.cal-rows dt::before { content: ""; flex: none; width: 18px; height: 18px; background-color: var(--accent); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.cal-rows dt[data-icon="date"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='2.5' y='3.5' width='13' height='12' rx='2' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M2.5 7.5h13M6 2v3M12 2v3' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="place"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 16s5-4.6 5-8.5A5 5 0 0 0 4 7.5C4 11.4 9 16 9 16z' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='7.5' r='1.8' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="age"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='6' r='3' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M3 15.5a6 6 0 0 1 12 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="styles"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 6c2-2 4-2 6 0s4 2 6 0M2 10c2-2 4-2 6 0s4 2 6 0M2 14c2-2 4-2 6 0s4 2 6 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="distance"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 16V3M4 4h9l-2 3 2 3H4' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="fee"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='6.5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 5.5v7M7 7.5h3.2a1.6 1.6 0 0 1 0 3.2H7' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cal-rows dt[data-icon="deadline"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='6.5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 5.5V9l2.5 2' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cal-rows dd { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.5; }
+/* кнопка — та же, что «Зарегистрироваться» в интро (белая, красный круг, волна на hover) */
+.cal__cta { grid-area: action; align-self: start; justify-self: start; margin-top: 28px; }
+.cal .mw-btn__white { clip-path: url(#mw-wave-clip-2); }
+/* справа — счётчик «До старта» (считается от реальной даты этапа) на маске из точек */
+.cal-panel__aside { grid-area: aside; position: relative; display: flex; flex-direction: column; justify-content: center; padding-left: 56px; border-left: 1px solid rgba(29, 34, 85, .12); overflow: hidden; }
+.cal-panel__aside::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 2px 2px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px), radial-gradient(circle at 6px 6px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px); background-size: 8px 8px; -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 100%); mask-image: linear-gradient(90deg, transparent 25%, #000 100%); }
+.cal-count { position: relative; }
+.cal-count__label { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.cal-count__label::before { content: ""; width: 28px; height: 3px; background: var(--accent); }
+.cal-count__num { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 900; font-size: clamp(96px, 9vw, 150px); line-height: .85; letter-spacing: -0.04em; }
+.cal-count__unit { margin: 10px 0 0; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
+/* Адаптив календаря. */
+@media (max-width: 1279px) {
+  .cal .wrap { padding: 0 32px; }
+  .cal__slider { margin: 0 -32px; padding: 0 32px; scroll-padding-left: 32px; }
+}
+@media (max-width: 1023px) {
+  main > section.cal { padding: 48px 0 72px; }
+  .cal__head { margin-bottom: 28px; }
+  .cal-tile { flex: 0 0 calc((100% - 24px) / 2); min-height: 180px; }
+  .cal-tile::after { top: 90px; }
+  .cal__track::after { content: ""; flex: 0 0 32px; margin-left: -24px; }
+  .cal-rows > div { grid-template-columns: 220px minmax(0, 1fr); }
+  .cal-panel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rows" "action" "aside"; padding: 28px 32px 32px; }
+  .cal-panel__aside { margin-top: 28px; padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(29, 34, 85, .12); }
+  .cal-count__num { font-size: clamp(72px, 14vw, 120px); }
+}
+@media (max-width: 639px) {
+  main > section.cal { padding: 40px 0 64px; }
+  .cal .wrap { padding: 0 20px; }
+  .cal__slider { margin: 0 -20px; padding: 0 20px; scroll-padding-left: 20px; }
+  .cal__title, .cal__year { font-size: clamp(26px, 8vw, 34px); }
+  .cal-tile { flex: 0 0 84%; min-height: 160px; padding: 22px; }
+  .cal-tile::after { top: 80px; }
+  .cal__track::after { flex-basis: 20px; }
+  .cal-panel { padding: 24px 20px 28px; }
+  .cal-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+  .cal__cta { justify-self: stretch; }
+  .cal__cta.mw-btn { width: 100%; justify-content: space-between; padding-left: 20px; gap: 10px; font-size: 13px; }
+  .cal .mw-btn__white .mw-btn__label { left: 20px; }
+  .cal-count__num { font-size: clamp(72px, 22vw, 104px); }
+}
+
+/* Дополнительно: документы турнира (пять строк-правил с тегом PDF: опубликованные — ссылка и «Скачать»,
+   остальные — статус «Будет опубликовано») и памятка «Участникам / Родителям / Школам и фитнес-клубам»
+   на светлой панели с кнопкой «Зарегистрироваться». */
+main > section.ext { height: auto; padding: 56px 0 96px; background: var(--bg); }
+.ext .wrap { width: 100%; max-width: none; height: auto; padding: 0 56px; }
+.ext .wrap > * { flex-shrink: 0; }
+.ext__kicker { margin: 0 0 14px; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.ext__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.04; letter-spacing: -0.01em; text-transform: uppercase; }
+.ext__plate { display: inline-block; background: var(--accent); color: #fff; padding: 0 .16em .02em; }
+.ext__lead { margin: 18px 0 0; max-width: 60ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.ext-docs { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(29, 34, 85, .12); }
+.ext-doc { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: 64px; padding: 14px 0; border-bottom: 1px solid rgba(29, 34, 85, .12); }
+.ext-doc__pdf { display: inline-flex; align-items: center; justify-content: center; justify-self: start; width: 46px; height: 26px; border: 1.5px solid var(--accent); border-radius: 6px; color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: .08em; }
+.ext-doc__name { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: .015em; text-transform: uppercase; }
+.ext-doc__name a, a.ext-doc__name { color: inherit; text-decoration: none; transition: color .25s; }
+a.ext-doc__name::after { content: ""; position: absolute; inset: 0; }
+.ext-doc__name a:hover, .ext-doc--ready:hover .ext-doc__name { color: var(--accent); }
+a.ext-doc__name:focus-visible { outline: none; }
+a.ext-doc__name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.ext-doc__status { display: inline-flex; align-items: center; gap: 7px; justify-self: end; padding: 8px 12px; border-radius: 999px; background: var(--p-surface); color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 10px; line-height: 1; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+.ext-doc__status::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .6; }
+/* опубликованная строка: пилюля «Скачать» со стрелкой вниз; на hover строки заливается красным, стрелка шагает вниз */
+.ext-doc__dl { display: inline-flex; align-items: center; gap: 8px; justify-self: end; padding: 7px 12px 7px 13px; border: 1.5px solid rgba(29, 34, 85, .18); border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 10px; line-height: 1; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: background-color .25s, border-color .25s, color .25s; }
+.ext-doc__dl svg { flex: none; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.ext-doc--ready:hover .ext-doc__dl, .ext-doc--ready:focus-within .ext-doc__dl { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ext-doc--ready:hover .ext-doc__dl svg, .ext-doc--ready:focus-within .ext-doc__dl svg { transform: translateY(2px); }
+.ext-aud { position: relative; margin-top: 48px; padding: 36px 40px 36px; border-radius: 14px; background: var(--p-surface); overflow: hidden; }
+.ext-aud::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 2px 2px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px), radial-gradient(circle at 6px 6px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px); background-size: 8px 8px; -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 52%); mask-image: linear-gradient(270deg, #000 0%, transparent 52%); }
+.ext-aud > * { position: relative; z-index: 1; }
+.ext-aud__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.ext-aud__title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 2px solid var(--accent); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; }
+.ext-aud__title i { flex: none; font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+.ext-aud__list { display: flex; flex-direction: column; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.ext-aud__list li { position: relative; padding-left: 22px; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.ext-aud__list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 8px; height: 8px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.ext-aud__foot { display: flex; justify-content: flex-end; margin-top: 30px; padding-top: 28px; border-top: 1px solid rgba(29, 34, 85, .12); }
+.ext .mw-btn__white { clip-path: url(#mw-wave-clip-ext); }
+@media (max-width: 1279px) {
+  .ext .wrap { padding: 0 32px; }
+}
+@media (max-width: 1023px) {
+  main > section.ext { padding: 48px 0 72px; }
+  .ext-doc { column-gap: 16px; min-height: 60px; }
+  .ext-doc__name { font-size: 16px; }
+  .ext-doc__status { padding: 7px 11px; }
+  .ext-aud { margin-top: 40px; padding: 28px 32px 30px; }
+  .ext-aud__grid { gap: 28px; }
+  .ext-aud__title { gap: 8px; margin-bottom: 18px; padding-bottom: 12px; font-size: 13px; letter-spacing: .1em; }
+  .ext-aud__list { gap: 12px; }
+  .ext-aud__list li { font-size: 14px; line-height: 1.45; }
+  .ext-aud__foot { margin-top: 26px; padding-top: 24px; }
+}
+@media (max-width: 900px) {
+  .ext-aud__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 639px) {
+  main > section.ext { padding: 40px 0 64px; }
+  .ext .wrap { padding: 0 20px; }
+  .ext__kicker { margin-bottom: 12px; font-size: 11px; letter-spacing: .16em; }
+  .ext__title { font-size: clamp(26px, 8vw, 34px); }
+  .ext__lead { margin-top: 14px; font-size: 15px; }
+  .ext-docs { margin-top: 26px; }
+  .ext-doc { grid-template-columns: 40px minmax(0, 1fr); align-items: start; column-gap: 14px; row-gap: 8px; min-height: 0; padding: 15px 0; }
+  .ext-doc__pdf { width: 40px; height: 24px; margin-top: 1px; font-size: 10px; }
+  .ext-doc__name { font-size: clamp(15px, 4.3vw, 17px); }
+  .ext-doc__status, .ext-doc__dl { grid-column: 2; justify-self: start; }
+  .ext-aud { margin-top: 32px; padding: 24px 20px 24px; }
+  .ext-aud__grid { gap: 26px; }
+  .ext-aud__title { margin-bottom: 16px; font-size: 13px; }
+  .ext-aud__foot { margin-top: 24px; padding-top: 22px; }
+  .ext__cta.mw-btn { width: 100%; justify-content: space-between; padding-left: 20px; gap: 10px; font-size: 13px; }
+  .ext .mw-btn__white .mw-btn__label { left: 20px; }
+}
+
+/* Галерея (тестовая подборка): masonry на CSS-колонках (4 → 3 → 2), превью разной высоты;
+   клик открывает лайтбокс (фото или видео YouTube / Rutube / VK Видео — iframe живёт только пока он открыт).
+   Колонки: 4 на десктопе, 3 на ≤1279, 2 на ≤1023; на телефоне широкие кадры становятся 4:3, чтобы не мельчали. */
+main > section.gal { height: auto; padding: 56px 0 96px; background: var(--bg); }
+.gal .wrap { width: 100%; max-width: none; height: auto; padding: 0 56px; }
+.gal .wrap > * { flex-shrink: 0; }
+.gal__kicker { margin: 0 0 14px; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.gal__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.04; letter-spacing: -0.01em; text-transform: uppercase; }
+.gal__lead { margin: 18px 0 0; max-width: 60ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.gal__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; }
+.gal__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.gal-chip { height: 40px; padding: 0 18px; border: 1.5px solid rgba(29, 34, 85, .16); border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+.gal-chip:hover { border-color: var(--ink); }
+.gal-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gal-chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gal__count { margin: 0; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.gal__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.gal__grid { column-count: 4; column-gap: 16px; margin-top: 28px; }
+/* «Смотреть ещё»: показывает следующие карточки; скрыта, когда всё открыто. */
+.gal-more { display: flex; align-items: center; justify-content: center; width: fit-content; height: 48px; margin: 32px auto 0; padding: 0 32px; border: 1.5px solid rgba(29, 34, 85, .16); border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+.gal-more:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gal-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Карточка — кнопка на всю ширину колонки; aspect-ratio задаёт форму превью, картинка обрезается object-fit: cover. */
+.gal-card { position: relative; display: block; width: 100%; margin: 0 0 16px; padding: 0; border: 0; border-radius: 14px; background: var(--p-surface); overflow: hidden; break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; isolation: isolate; text-align: left; color: #fff; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.gal-card--video { cursor: pointer; }
+.gal-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.gal-card__media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: var(--p-surface); overflow: hidden; }
+.gal-card--43 .gal-card__media { aspect-ratio: 4 / 3; }
+.gal-card--34 .gal-card__media { aspect-ratio: 3 / 4; }
+.gal-card--11 .gal-card__media { aspect-ratio: 1 / 1; }
+.gal-card--32 .gal-card__media { aspect-ratio: 3 / 2; }
+.gal-card--169 .gal-card__media { aspect-ratio: 16 / 9; }
+.gal-card--916 .gal-card__media { aspect-ratio: 9 / 16; }
+.gal-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.gal-card:hover .gal-card__media img, .gal-card:focus-visible .gal-card__media img { transform: scale(1.05); }
+/* Подпись всплывает при наведении/фокусе; на видео всегда видны плашка площадки и кнопка воспроизведения. */
+.gal-card__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 11, 26, 0) 42%, rgba(8, 11, 26, .82) 100%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.gal-card:hover .gal-card__shade, .gal-card:focus-visible .gal-card__shade { opacity: 1; }
+.gal-card__meta { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .45s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+.gal-card:hover .gal-card__meta, .gal-card:focus-visible .gal-card__meta { opacity: 1; transform: none; }
+.gal-card__cap { color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.2; letter-spacing: .03em; text-transform: uppercase; }
+.gal-card__stage { color: rgba(255, 255, 255, .78); font-size: 12px; line-height: 1.2; }
+.gal-card__tag { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px; border-radius: 999px; background: rgba(8, 11, 26, .66); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 10px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.gal-card__tag::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ff6b66; }
+.gal-card__play { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgba(8, 11, 26, .28); transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .25s, color .25s; pointer-events: none; }
+.gal-card__play svg { width: 20px; height: 20px; margin-left: 3px; }
+.gal-card:hover .gal-card__play, .gal-card:focus-visible .gal-card__play { background: var(--accent); color: #fff; transform: scale(1.08); }
+/* Появление карточек при прокрутке (класс gal-js ставит скрипт; при reduced motion карточки видны сразу). */
+.gal-js .gal-card { opacity: 0; transform: translateY(22px); }
+.gal-js .gal-card.is-in { opacity: 1; transform: none; transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1); }
+@media (max-width: 1279px) {
+  .gal .wrap { padding: 0 32px; }
+  .gal__grid { column-count: 3; }
+}
+@media (max-width: 1023px) {
+  main > section.gal { padding: 48px 0 72px; }
+  .gal__grid { column-count: 2; }
+}
+@media (max-width: 639px) {
+  main > section.gal { padding: 40px 0 64px; }
+  .gal .wrap { padding: 0 20px; }
+  .gal__kicker { margin-bottom: 12px; font-size: 11px; letter-spacing: .16em; }
+  .gal__title { font-size: clamp(26px, 8vw, 34px); }
+  .gal__lead { margin-top: 14px; font-size: 15px; }
+  .gal__bar { margin-top: 20px; gap: 10px 12px; }
+  .gal__filters { gap: 6px; }
+  .gal-chip { height: 36px; padding: 0 13px; font-size: 11px; letter-spacing: .06em; }
+  .gal__count { font-size: 10px; }
+  .gal__grid { column-gap: 12px; margin-top: 20px; }
+  .gal-more { height: 44px; margin-top: 24px; padding: 0 24px; font-size: 11px; }
+  .gal-card { margin-bottom: 12px; border-radius: 12px; }
+  .gal-card--43 .gal-card__media, .gal-card--32 .gal-card__media, .gal-card--169 .gal-card__media { aspect-ratio: 4 / 3; }
+  .gal-card__play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .gal-card__play svg { width: 17px; height: 17px; }
+  .gal-card__tag { top: 8px; left: 8px; height: 22px; padding: 0 8px; font-size: 9px; }
+  .gal-card__meta { left: 12px; right: 12px; bottom: 10px; }
+  .gal-card__cap { font-size: 12px; }
+  .gal-card__stage { font-size: 11px; }
+}
+/* Лайтбокс галереи: тёмный полноэкранный слой; сверху счётчик и крестик, в центре кадр или плеер,
+   снизу стрелки и подпись (для видео — ссылка «Открыть в …»). */
+.gal-lb { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; padding: 18px 28px 22px; background: rgba(8, 11, 26, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; opacity: 0; transition: opacity .3s; }
+.gal-lb.is-open { opacity: 1; }
+.gal-open, .gal-open body { overflow: hidden; }
+.gal-lb__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; min-height: 48px; }
+.gal-lb__count { margin: 0; color: rgba(255, 255, 255, .58); font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: .16em; text-transform: uppercase; }
+.gal-lb__count b { color: #fff; font-weight: 700; }
+.gal-lb__close, .gal-lb__nav { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; transition: background-color .25s, transform .3s; }
+.gal-lb__close:hover { background: var(--accent); transform: rotate(90deg); }
+.gal-lb__nav:hover { background: var(--accent); }
+.gal-lb__close:focus-visible, .gal-lb__nav:focus-visible, .gal-lb__ext:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gal-lb__nav:disabled { opacity: .3; cursor: default; pointer-events: none; }
+.gal-lb__stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 14px 0 16px; }
+.gal-lb__img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; box-shadow: 0 24px 70px rgba(0, 0, 0, .45); animation: gal-lb-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.gal-lb__video { position: relative; width: min(100%, calc((100vh - 220px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 24px 70px rgba(0, 0, 0, .45); animation: gal-lb-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.gal-lb__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gal-lb__video--portrait { width: min(100%, calc((100vh - 220px) * 9 / 16)); aspect-ratio: 9 / 16; }
+@supports (height: 100dvh) {
+  .gal-lb__video { width: min(100%, calc((100dvh - 220px) * 16 / 9)); }
+  .gal-lb__video--portrait { width: min(100%, calc((100dvh - 220px) * 9 / 16)); }
+}
+@keyframes gal-lb-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.gal-lb__bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 20px; flex: none; }
+.gal-lb__info { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
+.gal-lb__meta { margin: 0; color: #ff6b66; font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; }
+.gal-lb__cap { margin: 0; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.2; letter-spacing: .03em; text-transform: uppercase; }
+.gal-lb__ext { display: inline-flex; align-items: center; gap: 7px; height: 32px; margin-top: 4px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 10px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s, border-color .25s; }
+.gal-lb__ext:hover { background: var(--accent); border-color: var(--accent); }
+.gal-lb__ext svg { flex: none; }
+@media (max-width: 1023px) {
+  .gal-lb { padding: 14px 20px 18px; }
+}
+@media (max-width: 639px) {
+  .gal-lb { padding: 10px 12px 14px; }
+  .gal-lb__top { min-height: 44px; }
+  .gal-lb__close, .gal-lb__nav { width: 44px; height: 44px; }
+  .gal-lb__stage { margin: 8px 0 12px; }
+  .gal-lb__bar { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; }
+  .gal-lb__meta { font-size: 10px; letter-spacing: .12em; }
+  .gal-lb__cap { font-size: 15px; }
+}
+
+/* Ноутбук и планшет (900–1439): фото на весь экран, контент — внизу, над плавным переходом в тёмный фон. */
+@media (max-width: 1439px) and (min-width: 900px) {
+  .mw__frame { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
+  .mw__bg { object-position: 50% 62%; }
+  .mw__scrim { background: linear-gradient(180deg, rgba(10, 14, 34, .5) 0%, rgba(10, 14, 34, .1) 15%, rgba(10, 14, 34, 0) 32%, rgba(10, 14, 34, 0) 44%, rgba(10, 14, 34, .45) 60%, rgba(10, 14, 34, .78) 76%, rgba(10, 14, 34, .92) 88%, #1d2255 100%); }
+  :root[data-type="place"] .mw__content { flex: 1 1 auto; height: auto; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 26px; padding: 100px 56px 26px; }
+  .mw__left { align-self: stretch; max-width: min(620px, 46vw); }
+  .mw-panel { align-self: stretch; width: 100%; padding: 0; background: none; border: 0; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .mw-panel__head { margin-bottom: 12px; }
+  .mw-panel__track { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .mw-stage { margin-top: 0; padding: 12px 14px; }
+  :root[data-type="place"] .mw .mw-features { position: relative; flex: 0 0 auto; padding: 24px 56px 28px; }
+}
+
+/* Мобильные: фото — полоса сверху (вся сцена), текст и панель — на тёмном фоне под ней. */
+@media (max-width: 899px) {
+  .mw__media { position: relative; display: block; }
+  .mw__bg { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 38%; }
+  .mw__scrim { background: linear-gradient(180deg, rgba(8, 11, 26, .55) 0%, rgba(8, 11, 26, .18) 18%, rgba(8, 11, 26, .05) 34%, rgba(8, 11, 26, .5) 52%, rgba(8, 11, 26, .85) 74%, #1d2255 100%); }
+  .mw__frame { display: flex; flex-direction: column; justify-content: flex-start; height: auto; min-height: 100svh; }
+  .mw-features { position: relative; }
+  :root[data-type="place"] .mw__content { height: auto; flex-direction: column; align-items: stretch; padding: 40px 56px 56px; }
+  .mw-panel { width: 100%; }
+}
+
+/* Адаптив: ноутбук → планшет → телефон. */
+@media (max-width: 1279px) {
+  :root[data-type="place"] .mw-nav .mw-nav__bar { padding: 22px 32px; }
+  .mw-features li { max-width: 150px; font-size: 13px; }
+  .mw-sub { max-width: 40ch; }
+}
+@media (max-width: 1023px) {
+  /* шапка: логотип и гамбургер, ссылки и «Контакты» живут в меню; панель встаёт под текстом, полоса — в поток */
+  :root[data-type="place"] .mw-nav .mw-links, :root[data-type="place"] .mw-nav .mw-nav__right .mw-btn { display: none; }
+  :root[data-type="place"] .mw { height: auto; }
+  .mw__frame { height: auto; min-height: 100svh; }
+  :root[data-type="place"] .mw__content { flex-direction: column; align-items: stretch; height: auto; }
+  .mw__left { align-self: stretch; }
+  .mw-panel { align-self: stretch; width: 100%; }
+  .mw-panel__head { margin-bottom: 10px; }
+  .mw-panel__track { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .mw-stage { margin-top: 0; }
+  .mw-stage__next { display: none; }
+  .mw-features { position: relative; grid-template-columns: repeat(3, 1fr); gap: 22px 24px; padding: 26px 32px 32px; }
+  .mw-features li { max-width: 200px; }
+  .mw-menu__link { font-size: 20px; }
+}
+@media (max-width: 639px) {
+  :root[data-type="place"] .mw-nav .mw-nav__bar { padding: 16px 20px; }
+  .mw-logo, .mw-logo img, .mw-menu__logo { height: 40px; }
+  .mw-logo { display: inline-flex; align-items: center; min-height: 44px; }
+  /* на телефоне фото — горизонтальный блок сверху (вся сцена, не только лицо), текст — на тёмном фоне под ним */
+  .mw__bg { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 35%; }
+  :root[data-type="place"] .mw-nav .mw-burger { width: 44px; height: 44px; }
+  /* фото сверху в потоке, контент — сразу под ним; остаток высоты экрана — тёмный фон со скримом */
+  .mw__frame { display: flex; flex-direction: column; justify-content: flex-start; }
+  :root[data-type="place"] .mw__content { padding: 28px 20px 32px; gap: 22px; }
+  :root[data-type="place"] .mw__content h1 { font-size: clamp(36px, 10.5vw, 52px); }
+  .mw-kicker { margin-bottom: 14px; font-size: 11px; letter-spacing: .18em; }
+  .mw-sub { margin: 12px 0 16px; max-width: none; font-size: 15px; }
+  .mw-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .mw-actions .mw-btn { width: 100%; justify-content: space-between; }
+  .mw-actions .mw-btn--ghost { justify-content: center; gap: 10px; }
+  /* календарь на телефоне — только карточки, без подложки и заголовка: слайдер во всю ширину экрана,
+     карточка отступает от левого края на 16px и занимает почти всю ширину, от соседней видно только край
+     (без обрезанных букв), свайп */
+  .mw-panel { width: calc(100% + 40px); margin: 0 -20px; padding: 0; background: none; border: 0; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .mw-panel__head { display: none; }
+  .mw-panel__track { display: flex; gap: 12px; margin: 0; padding: 4px 0 8px 16px; scroll-padding-left: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .mw-panel__track::-webkit-scrollbar { display: none; }
+  .mw-stage { flex: 0 0 calc(100% - 30px); margin-top: 0; padding: 20px 18px; scroll-snap-align: start; }
+  .mw-stage__lane { display: none; }
+  .mw-stage__date { font-size: 17px; }
+  .mw-stage__badge { padding: 5px 9px; font-size: 10px; }
+  /* вторая строка карточки — списком: «День — воскресенье», «Место — ДС «Янтарь»», чтобы место помещалось */
+  .mw-stage__row { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; }
+  .mw-stage__cell, .mw-stage__cell--end { flex-direction: row; align-items: baseline; gap: 8px; text-align: left; }
+  .mw-stage__label { min-width: 44px; }
+  .mw-stage__value { font-size: 13px; }
+  .mw-stage__ghost { font-size: 64px; bottom: 2px; }
+  /* преимущества — слайдер во всю ширину: пункт 88% ширины вплотную к левому краю, сосед выглядывает справа, свайп; таймер листает дальше */
+  .mw-features { display: flex; gap: 12px; padding: 22px 0 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .mw-features::-webkit-scrollbar { display: none; }
+  .mw-features li { flex: 0 0 88%; flex-direction: column; gap: 10px; max-width: none; padding-left: 20px; font-size: 14px; scroll-snap-align: start; }
+  .mw-features li svg { flex: none; margin-top: 0; }
+  .mw-features__dash { width: 48px; }
+  .mw-menu { padding: 20px 24px 24px; }
+  .mw-menu__link { padding: 11px 0; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-btn--light, .mw-btn__wave, .mw-btn__wave-shape, .mw-btn__orb, .mw-btn__orb svg, .mw-btn--ghost, .mw-btn--ghost .mw-btn__arrow, .mw-panel__more, .mw-panel__more svg, .mw-features li, .mw-features__dash { transition: none; }
+  :root[data-type="place"] .mw-nav .mw-links .nav__link { transition: none; }
+  .mw-backdrop, .mw-menu, .mw-menu__link, .mw-menu__close, .mw-menu__cta { transition: none; animation: none; }
+  .mw-burger, .mw-burger path { transition: none; }
+  .dv-card, .dv-card__media, .dv-card__media::before, .dv-card__bar, .dv-card__link { transition: none; animation: none; }
+  .gal-chip, .gal-card__media img, .gal-card__shade, .gal-card__meta, .gal-card__play, .gal-lb, .gal-lb__close, .gal-lb__nav, .gal-lb__ext { transition: none; }
+  .gal-lb__img, .gal-lb__video { animation: none; }
+}
+/* ============================================================
+   Контакты и соцсети: строки связи + сетка сетей.
+   ============================================================ */
+main > section.kon { position: relative; overflow: hidden; height: auto; padding: 56px 0 96px; background: var(--bg); }
+main > .kon::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 2px 2px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px), radial-gradient(circle at 6px 6px, rgba(29, 34, 85, .2) 1.2px, transparent 1.8px); background-size: 8px 8px; -webkit-mask-image: linear-gradient(115deg, transparent 18%, #000 82%); mask-image: linear-gradient(115deg, transparent 18%, #000 82%); }
+.kon .wrap { position: relative; width: 100%; max-width: none; height: auto; padding: 0 56px; }
+.kon .wrap > * { flex-shrink: 0; }
+.kon__kicker { margin: 0 0 14px; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.kon__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.04; letter-spacing: -0.01em; text-transform: uppercase; }
+.kon__plate { display: inline-block; background: var(--accent); color: #fff; padding: 0 .16em .02em; }
+.kon__lead { margin: 18px 0 0; max-width: 60ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+
+.kon__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; margin-top: 40px; align-items: start; }
+.kon__rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(29, 34, 85, .12); }
+.kon__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; column-gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(29, 34, 85, .12); }
+.kon__row dt { color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; }
+.kon__row dd { margin: 0; }
+.kon__row a { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.3; letter-spacing: .015em; text-transform: uppercase; text-decoration: none; transition: color .25s; }
+.kon__row a:hover { color: var(--accent); }
+.kon__row a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.kon__row span { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.3; letter-spacing: .015em; text-transform: uppercase; }
+.kon__note { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+.kon__soc { padding: 28px 32px 32px; border-radius: 14px; background: var(--p-surface); }
+.kon__soc__title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 2px solid var(--accent); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; }
+.kon__soc__title i { font-style: italic; font-weight: 700; font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+.kon__soc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.kon-soc { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid rgba(29, 34, 85, .1); border-radius: 12px; background: #fff; text-decoration: none; transition: border-color .25s, background-color .25s; }
+.kon-soc:hover { border-color: var(--accent); background: #fff; }
+.kon-soc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kon-soc__ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--p-surface); color: var(--ink); transition: background-color .25s, color .25s; }
+.kon-soc__ico svg { width: 20px; height: 20px; }
+.kon-soc:hover .kon-soc__ico { background: var(--accent); color: #fff; }
+.kon-soc__name { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
+.kon-soc__name small { display: block; margin-top: 2px; color: var(--muted); font-family: var(--font-text); font-weight: 400; font-size: 12px; letter-spacing: 0; text-transform: none; }
+
+@media (max-width: 1279px) {
+  .kon .wrap { padding: 0 32px; }
+}
+@media (max-width: 1023px) {
+  .kon__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 639px) {
+  main > section.kon { padding: 40px 0 64px; }
+  .kon .wrap { padding: 0 20px; }
+  .kon__kicker { margin-bottom: 12px; font-size: 11px; letter-spacing: .16em; }
+  .kon__title { font-size: clamp(26px, 8vw, 34px); }
+  .kon__lead { margin-top: 14px; font-size: 15px; }
+  .kon__grid { margin-top: 28px; gap: 24px; }
+  .kon__row { grid-template-columns: 80px minmax(0, 1fr); column-gap: 12px; padding: 14px 0; }
+  .kon__row a, .kon__row span { font-size: 15px; }
+  .kon__soc { padding: 22px 20px 24px; }
+  .kon__soc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kon-soc { gap: 10px; padding: 10px; }
+  .kon-soc__ico { width: 34px; height: 34px; }
+  .kon-soc__ico svg { width: 17px; height: 17px; }
+  .kon-soc__name { min-width: 0; font-size: 11px; letter-spacing: .04em; }
+  .kon-soc__name small { font-size: 11px; }
+}
+
+@media (max-width: 359px) {
+  .kon-soc { gap: 8px; padding: 8px; }
+  .kon-soc__ico { width: 28px; height: 28px; }
+  .kon-soc__ico svg { width: 14px; height: 14px; }
+  .kon-soc__name { font-size: 10px; letter-spacing: .02em; }
+}
+</style>
+<!-- Вход героя: слова ждут, пока motion.js возьмёт их на себя (html.m-enter + метка безопасности 700 мс). -->
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="assets/moments/moments.css?v=2">
+</head>
+<body>
+<main id="top">
+  <section class="hero mw" data-enter aria-labelledby="hero-h">
+    <div class="mw__frame">
+      <div class="mw__media">
+        <img class="mw__bg" src="assets/img/intro.jpeg" alt="Пловец у бортика бассейна в чёрной шапке и очках" fetchpriority="high" data-enter-media data-source="client" data-subject="пловец у бортика бассейна">
+        <div class="mw__scrim" aria-hidden="true"></div>
+      </div>
+
+      <header class="nav mw-nav">
+        <div class="wrap nav__bar mw-nav__bar">
+          <a class="skip-link" href="#top">Перейти к содержанию</a>
+          <div class="mw-nav__left">
+            <a class="mw-logo" href="#top"><img src="build-docs/logo_example.png" alt="MAD WAVE" width="83" height="70"></a>
+            <nav class="nav__links mw-links" aria-label="Разделы">
+              <div class="nav__item"><a class="nav__link" href="#divisions">Дивизионы</a></div>
+              <div class="nav__item"><a class="nav__link" href="#calendar">Календарь</a></div>
+              <div class="nav__item"><a class="nav__link" href="#gallery">Галерея</a></div>
+            </nav>
+          </div>
+          <div class="mw-nav__right">
+            <a class="btn mw-btn mw-btn--ghost" href="#contact"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.5 5.5 6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Контакты</span></a>
+            <button class="mw-burger" type="button" aria-expanded="false" aria-controls="mw-menu" aria-label="Меню">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 11.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="mw__content">
+        <div class="mw__left">
+          <p class="mw-kicker">Соревнования по плаванию</p>
+          <h1 id="hero-h">MAD WAVE<br><span class="mw-plate">Москва</span></h1>
+          <p class="mw-sub">Проходит с 2010 года и включен в Единый календарный план физкультурных и спортивных мероприятий Москвы на 2027 год</p>
+          <div class="mw-actions">
+            <a class="btn mw-btn mw-btn--light" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Зарегистрироваться</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Зарегистрироваться</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+            <a class="btn mw-btn mw-btn--ghost" href="#calendar"><span>Календарь 2027</span><svg class="mw-btn__arrow" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+
+        <aside class="mw-panel" aria-label="Этапы 2027 года">
+          <div class="mw-panel__head">
+            <h2 class="mw-panel__title" id="mw-panel-h">Календарь мероприятий</h2>
+            <a class="mw-panel__more" href="#calendar">Подробнее<svg width="14" height="10" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="mw-panel__track">
+          <div class="mw-stage" data-date="2027-03-21" data-enter-step>
+            <span class="mw-stage__ghost" aria-hidden="true">01</span>
+            <div class="mw-stage__head"><span class="mw-stage__date">21 марта</span><span class="mw-stage__badge">Этап 01</span></div>
+            <div class="mw-stage__row"><div class="mw-stage__cell"><span class="mw-stage__label">День</span><span class="mw-stage__value">воскресенье</span></div><span class="mw-stage__lane" aria-hidden="true"></span><div class="mw-stage__cell mw-stage__cell--end"><span class="mw-stage__label">Место</span><span class="mw-stage__value">ДС «Янтарь»</span></div></div>
+          </div>
+          <div class="mw-stage" data-date="2027-05-16" data-enter-step>
+            <span class="mw-stage__ghost" aria-hidden="true">02</span>
+            <div class="mw-stage__head"><span class="mw-stage__date">16 мая</span><span class="mw-stage__badge">Этап 02</span></div>
+            <div class="mw-stage__row"><div class="mw-stage__cell"><span class="mw-stage__label">День</span><span class="mw-stage__value">воскресенье</span></div><span class="mw-stage__lane" aria-hidden="true"></span><div class="mw-stage__cell mw-stage__cell--end"><span class="mw-stage__label">Место</span><span class="mw-stage__value">ДС «Янтарь»</span></div></div>
+          </div>
+          <div class="mw-stage" data-date="2027-10-17" data-enter-step>
+            <span class="mw-stage__ghost" aria-hidden="true">03</span>
+            <div class="mw-stage__head"><span class="mw-stage__date">17 октября</span><span class="mw-stage__badge">Этап 03</span></div>
+            <div class="mw-stage__row"><div class="mw-stage__cell"><span class="mw-stage__label">День</span><span class="mw-stage__value">воскресенье</span></div><span class="mw-stage__lane" aria-hidden="true"></span><div class="mw-stage__cell mw-stage__cell--end"><span class="mw-stage__label">Место</span><span class="mw-stage__value">ДС «Янтарь»</span></div></div>
+          </div>
+          <div class="mw-stage" data-date="2027-12-12" data-enter-step>
+            <span class="mw-stage__ghost" aria-hidden="true">04</span>
+            <div class="mw-stage__head"><span class="mw-stage__date">12 декабря</span><span class="mw-stage__badge">Этап 04</span></div>
+            <div class="mw-stage__row"><div class="mw-stage__cell"><span class="mw-stage__label">День</span><span class="mw-stage__value">воскресенье</span></div><span class="mw-stage__lane" aria-hidden="true"></span><div class="mw-stage__cell mw-stage__cell--end"><span class="mw-stage__label">Место</span><span class="mw-stage__value">ДС «Янтарь»</span></div></div>
+          </div>
+          </div>
+        </aside>
+      </div>
+
+      <ul class="mw-features" data-enter-step>
+        <i class="mw-features__dash" aria-hidden="true"></i>
+        <li class="is-on"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="4" r="2" fill="currentColor"/><circle cx="12" cy="9" r="2" fill="currentColor"/><circle cx="6" cy="14" r="2" fill="currentColor"/></svg>Новый спортивный опыт</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 2 8 6.5M11.5 2 10 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="11" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Возможность проверить свои силы</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 15a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11.2a4 4 0 0 1 4.5 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Знакомство с другими юными пловцами</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15S2.5 11 2.5 6.8A3.6 3.6 0 0 1 9 4.6a3.6 3.6 0 0 1 6.5 2.2C15.5 11 9 15 9 15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Поддержка тренеров и родителей</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m9 2 2.1 4.4 4.9.6-3.6 3.3.9 4.7L9 12.6 4.7 15l.9-4.7L2 7l4.9-.6L9 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Яркие эмоции и личные достижения</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Два дивизиона: два блока с фоновыми изображениями заказчика (слоты — в CSS .dv-card--*).
+       Заголовок внутри блока; в левом блоке контент слева, в правом — справа. -->
+  <section class="dv" id="divisions" aria-labelledby="dv-h">
+    <div class="wrap">
+      <h2 class="dv__sr" id="dv-h">Два дивизиона</h2>
+      <div class="dv__grid">
+        <article class="dv-card dv-card--amateurs">
+          <div class="dv-card__media">
+            <span class="dv-card__lane" aria-hidden="true"></span>
+            <span class="dv-card__dots" aria-hidden="true"></span>
+            <span class="dv-card__ghost" aria-hidden="true">Любители</span>
+            <div class="dv-card__body">
+              <p class="dv-card__label"><i aria-hidden="true">01</i>Дивизион любители</p>
+              <h3 class="dv-card__title">MAD WAVE<br><span class="dv-card__plate">Москва</span></h3>
+              <span class="dv-card__bar" aria-hidden="true"></span>
+              <p class="dv-card__text">Соревнования для спортсменов любительского уровня. Фактический результат спортсмена не должен превышать критерии допуска, <a class="dv-card__link" href="assets/docs/polozhenie.pdf">подробнее в Положении</a>.</p>
+            </div>
+          </div>
+        </article>
+        <article class="dv-card dv-card--pro">
+          <div class="dv-card__media">
+            <span class="dv-card__lane" aria-hidden="true"></span>
+            <span class="dv-card__dots" aria-hidden="true"></span>
+            <span class="dv-card__ghost" aria-hidden="true">Про</span>
+            <div class="dv-card__body">
+              <p class="dv-card__label"><i aria-hidden="true">02</i>Дивизион профессионалы</p>
+              <h3 class="dv-card__title">MAD WAVE <span class="dv-card__plate">ПРО</span><br>Москва</h3>
+              <span class="dv-card__bar" aria-hidden="true"></span>
+              <p class="dv-card__text">Соревнования для спортсменов профессионального уровня. К участию в соревнованиях допускаются спортсмены по уровню подготовленности не ниже III юношеского разряда.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Календарь: слайдер дат на пунктирной линии, под активной датой — блок с информацией.
+       Значения с data-assumed — предполагаемые (фейковые), заменить данными заказчика. -->
+  <section class="cal" id="calendar" aria-labelledby="cal-h">
+    <div class="wrap">
+      <div class="cal__head">
+        <h2 class="cal__title" id="cal-h">Календарь</h2>
+        <p class="cal__year" aria-hidden="true">2027</p>
+      </div>
+      <div class="cal__slider" data-cal>
+        <div class="cal__track">
+          <button class="cal-tile is-active" type="button" data-cal-to="s1" aria-pressed="true"><span class="cal-tile__num">21</span><span class="cal-tile__month">марта</span><i class="cal-tile__pointer" aria-hidden="true"></i></button>
+          <button class="cal-tile" type="button" data-cal-to="s2" aria-pressed="false"><span class="cal-tile__num">16</span><span class="cal-tile__month">мая</span><i class="cal-tile__pointer" aria-hidden="true"></i></button>
+          <button class="cal-tile" type="button" data-cal-to="s3" aria-pressed="false"><span class="cal-tile__num">17</span><span class="cal-tile__month">октября</span><i class="cal-tile__pointer" aria-hidden="true"></i></button>
+          <button class="cal-tile" type="button" data-cal-to="s4" aria-pressed="false"><span class="cal-tile__num">12</span><span class="cal-tile__month">декабря</span><i class="cal-tile__pointer" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="cal__info">
+        <div class="cal-panel" data-cal-for="s1" data-cal-date="2027-03-21">
+          <dl class="cal-rows">
+            <div><dt data-icon="date">Дата</dt><dd>21 марта 2027</dd></div>
+            <div><dt data-icon="place">Место</dt><dd>ДС «Янтарь», ул. Маршала Катукова, 22</dd></div>
+            <div><dt data-icon="age">Возраст участников</dt><dd data-assumed>2011–2016 годов рождения</dd></div>
+            <div><dt data-icon="styles">Стили плавания</dt><dd data-assumed>Вольный стиль, брасс, баттерфляй, на спине</dd></div>
+            <div><dt data-icon="distance">Дистанции</dt><dd data-assumed>50 м, 100 м, 200 м</dd></div>
+            <div><dt data-icon="fee">Стартовый взнос</dt><dd data-assumed>1 200 ₽</dd></div>
+            <div><dt data-icon="deadline">Окончание регистрации</dt><dd data-assumed>15 марта 2027</dd></div>
+          </dl>
+          <a class="btn mw-btn mw-btn--light cal__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Принять участие</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Принять участие</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip-2" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+            <div class="cal-panel__aside"><div class="cal-count" data-cal-count></div></div>
+        </div>
+        <div class="cal-panel" data-cal-for="s2" data-cal-date="2027-05-16" hidden>
+          <dl class="cal-rows">
+            <div><dt data-icon="date">Дата</dt><dd>16 мая 2027</dd></div>
+            <div><dt data-icon="place">Место</dt><dd>ДС «Янтарь», ул. Маршала Катукова, 22</dd></div>
+            <div><dt data-icon="age">Возраст участников</dt><dd data-assumed>2011–2016 годов рождения</dd></div>
+            <div><dt data-icon="styles">Стили плавания</dt><dd data-assumed>Вольный стиль, брасс, баттерфляй, на спине</dd></div>
+            <div><dt data-icon="distance">Дистанции</dt><dd data-assumed>50 м, 100 м, 200 м</dd></div>
+            <div><dt data-icon="fee">Стартовый взнос</dt><dd data-assumed>1 200 ₽</dd></div>
+            <div><dt data-icon="deadline">Окончание регистрации</dt><dd data-assumed>10 мая 2027</dd></div>
+          </dl>
+          <a class="btn mw-btn mw-btn--light cal__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Принять участие</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Принять участие</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip-2" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+            <div class="cal-panel__aside"><div class="cal-count" data-cal-count></div></div>
+        </div>
+        <div class="cal-panel" data-cal-for="s3" data-cal-date="2027-10-17" hidden>
+          <dl class="cal-rows">
+            <div><dt data-icon="date">Дата</dt><dd>17 октября 2027</dd></div>
+            <div><dt data-icon="place">Место</dt><dd>ДС «Янтарь», ул. Маршала Катукова, 22</dd></div>
+            <div><dt data-icon="age">Возраст участников</dt><dd data-assumed>2011–2016 годов рождения</dd></div>
+            <div><dt data-icon="styles">Стили плавания</dt><dd data-assumed>Вольный стиль, брасс, баттерфляй, на спине</dd></div>
+            <div><dt data-icon="distance">Дистанции</dt><dd data-assumed>50 м, 100 м, 200 м</dd></div>
+            <div><dt data-icon="fee">Стартовый взнос</dt><dd data-assumed>1 200 ₽</dd></div>
+            <div><dt data-icon="deadline">Окончание регистрации</dt><dd data-assumed>11 октября 2027</dd></div>
+          </dl>
+          <a class="btn mw-btn mw-btn--light cal__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Принять участие</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Принять участие</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip-2" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+            <div class="cal-panel__aside"><div class="cal-count" data-cal-count></div></div>
+        </div>
+        <div class="cal-panel" data-cal-for="s4" data-cal-date="2027-12-12" hidden>
+          <dl class="cal-rows">
+            <div><dt data-icon="date">Дата</dt><dd>12 декабря 2027</dd></div>
+            <div><dt data-icon="place">Место</dt><dd>ДС «Янтарь», ул. Маршала Катукова, 22</dd></div>
+            <div><dt data-icon="age">Возраст участников</dt><dd data-assumed>2011–2016 годов рождения</dd></div>
+            <div><dt data-icon="styles">Стили плавания</dt><dd data-assumed>Вольный стиль, брасс, баттерфляй, на спине</dd></div>
+            <div><dt data-icon="distance">Дистанции</dt><dd data-assumed>50 м, 100 м, 200 м</dd></div>
+            <div><dt data-icon="fee">Стартовый взнос</dt><dd data-assumed>1 200 ₽</dd></div>
+            <div><dt data-icon="deadline">Окончание регистрации</dt><dd data-assumed>6 декабря 2027</dd></div>
+          </dl>
+          <a class="btn mw-btn mw-btn--light cal__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Принять участие</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Принять участие</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip-2" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+            <div class="cal-panel__aside"><div class="cal-count" data-cal-count></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Дополнительно: документы турнира (пока файлов нет — строки со статусом «Будет опубликовано»;
+       когда файл появится, название оборачивается в ссылку <a href="assets/docs/..."> и статус убирается)
+       и памятка «Участникам / Родителям / Школам и фитнес-клубам» с кнопкой «Зарегистрироваться». -->
+  <section class="ext" id="docs" aria-labelledby="ext-h">
+    <div class="wrap">
+      <p class="ext__kicker">Дополнительно</p>
+      <h2 class="ext__title" id="ext-h"><span class="ext__plate">Документы</span> и что взять с собой</h2>
+      <p class="ext__lead">Пять документов турнира. Файлы, которых ещё нет, помечены — они появятся здесь по мере публикации.</p>
+      <ul class="ext-docs">
+        <!-- Тестово «опубликованные» документы: первые и четвёртая строки. Ссылки ведут на будущие файлы
+             в assets/docs/ (самих PDF пока нет); у остальных — статус «Будет опубликовано». -->
+        <li class="ext-doc ext-doc--ready">
+          <span class="ext-doc__pdf">PDF</span>
+          <a class="ext-doc__name" href="assets/docs/polozhenie-o-sorevnovaniyah.pdf" target="_blank" rel="noopener">Положение о соревнованиях</a>
+          <span class="ext-doc__dl" aria-hidden="true">Скачать<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.2 6.2 7 10l3.8-3.8M1.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </li>
+        <li class="ext-doc">
+          <span class="ext-doc__pdf">PDF</span>
+          <span class="ext-doc__name">Программа соревнований</span>
+          <span class="ext-doc__status">Будет опубликовано</span>
+        </li>
+        <li class="ext-doc">
+          <span class="ext-doc__pdf">PDF</span>
+          <span class="ext-doc__name">Расписание заплывов</span>
+          <span class="ext-doc__status">Будет опубликовано</span>
+        </li>
+        <li class="ext-doc ext-doc--ready">
+          <span class="ext-doc__pdf">PDF</span>
+          <a class="ext-doc__name" href="assets/docs/pravila-dopuska.pdf" target="_blank" rel="noopener">Правила допуска</a>
+          <span class="ext-doc__dl" aria-hidden="true">Скачать<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.2 6.2 7 10l3.8-3.8M1.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </li>
+        <li class="ext-doc">
+          <span class="ext-doc__pdf">PDF</span>
+          <span class="ext-doc__name">Требования к медицинским документам</span>
+          <span class="ext-doc__status">Будет опубликовано</span>
+        </li>
+      </ul>
+      <div class="ext-aud" id="audiences">
+        <div class="ext-aud__grid">
+          <div class="ext-aud__col">
+            <h3 class="ext-aud__title"><i aria-hidden="true">01</i>Участникам</h3>
+            <ul class="ext-aud__list">
+              <li>Проверить свои условия в Положении о соревнованиях</li>
+              <li>Прочитать «Правила допуска» перед подачей заявки</li>
+              <li>Дождаться расписания заплывов</li>
+            </ul>
+          </div>
+          <div class="ext-aud__col">
+            <h3 class="ext-aud__title"><i aria-hidden="true">02</i>Родителям</h3>
+            <ul class="ext-aud__list">
+              <li>Уточнить требования к медицинским документам</li>
+              <li>Посмотреть программу соревнований</li>
+              <li>Ориентиры по допуску — в Положении о соревнованиях</li>
+            </ul>
+          </div>
+          <div class="ext-aud__col">
+            <h3 class="ext-aud__title"><i aria-hidden="true">03</i>Школам и фитнес-клубам</h3>
+            <ul class="ext-aud__list">
+              <li>Подготовить группу по Положению о соревнованиях</li>
+              <li>Проверить допуск каждого спортсмена по «Правилам допуска»</li>
+              <li>Спланировать поездку по расписанию заплывов</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ext-aud__foot">
+          <a class="btn mw-btn mw-btn--light ext__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener"><svg class="mw-btn__wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0C90 12 55 13 55 25C55 37 125 38 125 50C125 62 55 63 55 75C55 87 90 88 90 100H400V0Z"/></svg><span class="mw-btn__label">Зарегистрироваться</span><span class="mw-btn__white" aria-hidden="true"><span class="mw-btn__label">Зарегистрироваться</span></span><span class="mw-btn__orb"><svg width="16" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <svg class="mw-btn__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="mw-wave-clip-ext" clipPathUnits="objectBoundingBox"><path class="mw-btn__wave-shape" d="M1.96 0C1.96 .12 1.82 .13 1.82 .25C1.82 .37 2.1 .38 2.1 .5C2.1 .62 1.82 .63 1.82 .75C1.82 .87 1.96 .88 1.96 1H5V0Z"/></clipPath></defs></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея (тестовая подборка): masonry на CSS-колонках; клик открывает лайтбокс с фото или видео.
+       Все 16 материалов — тестовые: фото с Wikimedia Commons (авторы и лицензии — в assets/img/credits.json),
+       видео — публичные ролики Mad Wave на YouTube, Rutube и VK Видео. Чтобы заменить на материалы заказчика:
+       у фото поменять src/data-src/data-alt, у видео — постер, data-embed и data-watch; data-stage — этап
+       (s1 — 21 марта, s2 — 16 мая, s3 — 17 октября, s4 — 12 декабря).
+       Порядок карточек подобран под баланс колонок 4 / 3 / 2. -->
+  <section class="gal" id="gallery" aria-labelledby="gal-h">
+    <div class="wrap">
+      <p class="gal__kicker">Галерея</p>
+      <h2 class="gal__title" id="gal-h">Как это было</h2>
+      <p class="gal__lead">Снимки и видео с этапов турнира. Сейчас в подборке — тестовые кадры и ролики; после каждого старта они будут обновляться.</p>
+      <div class="gal__bar">
+        <div class="gal__filters" role="group" aria-label="Фильтр по этапам">
+          <button class="gal-chip is-active" type="button" data-gal-filter="all" aria-pressed="true">Все старты</button>
+          <button class="gal-chip" type="button" data-gal-filter="s1" aria-pressed="false">21 марта</button>
+          <button class="gal-chip" type="button" data-gal-filter="s2" aria-pressed="false">16 мая</button>
+          <button class="gal-chip" type="button" data-gal-filter="s3" aria-pressed="false">17 октября</button>
+          <button class="gal-chip" type="button" data-gal-filter="s4" aria-pressed="false">12 декабря</button>
+        </div>
+        <p class="gal__count" data-gal-count>13 фото · 3 видео</p>
+        <p class="gal__sr" data-gal-live aria-live="polite"></p>
+      </div>
+      <div class="gal__grid">
+        <button class="gal-card gal-card--43" type="button" data-stage="s1" data-kind="photo" data-caption="Старт на 800 метров" data-stage-label="21 марта" data-src="assets/img/photo-f61791173-960.webp" data-alt="Пловчихи на стартовых тумбах перед заплывом на 800 метров, вид сверху">
+          <span class="gal-card__media"><img src="assets/img/photo-f61791173-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Старт на 800 метров</span><span class="gal-card__stage">21 марта</span></span>
+        </button>
+        <button class="gal-card gal-card--32" type="button" data-stage="s1" data-kind="photo" data-caption="Гребок на спине" data-stage-label="21 марта" data-src="assets/img/gallery/arer-08.webp" data-alt="Пловчиха плывёт на спине, подняв руку над водой, вдоль зелёно-синих разделителей дорожек">
+          <span class="gal-card__media"><img src="assets/img/gallery/arer-08.webp" alt="" width="1000" height="666" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Гребок на спине</span><span class="gal-card__stage">21 марта</span></span>
+        </button>
+        <button class="gal-card gal-card--43" type="button" data-stage="s4" data-kind="photo" data-caption="На спине" data-stage-label="12 декабря" data-src="assets/img/gallery/yog18-09.webp" data-alt="Пловчиха в белой шапочке плывёт на спине среди жёлтых и синих разделителей дорожек">
+          <span class="gal-card__media"><img src="assets/img/gallery/yog18-09.webp" alt="" width="1000" height="666" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">На спине</span><span class="gal-card__stage">12 декабря</span></span>
+        </button>
+        <button class="gal-card gal-card--34" type="button" data-stage="s2" data-kind="photo" data-caption="Баттерфляй" data-stage-label="16 мая" data-src="assets/img/gallery/butterfly-portrait.webp" data-alt="Пловец в жёлтой шапочке плывёт баттерфляем прямо на камеру, вокруг брызги">
+          <span class="gal-card__media"><img src="assets/img/gallery/butterfly-portrait.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Баттерфляй</span><span class="gal-card__stage">16 мая</span></span>
+        </button>
+        <!-- Видео (тест): Rutube — влог Mad Wave Classic. -->
+        <button class="gal-card gal-card--169 gal-card--video" type="button" data-stage="s2" data-kind="video" data-platform="Rutube" data-caption="Влог Mad Wave Classic" data-stage-label="16 мая" data-src="assets/img/gallery/video-rutube.webp" data-embed="https://rutube.ru/play/embed/79fefc85043d39fda4102474f8a28ea8/?autoplay=1" data-watch="https://rutube.ru/video/79fefc85043d39fda4102474f8a28ea8/">
+          <span class="gal-card__media"><img src="assets/img/gallery/video-rutube.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+          <span class="gal-card__tag">Rutube</span>
+          <span class="gal-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Влог Mad Wave Classic</span><span class="gal-card__stage">16 мая</span></span>
+        </button>
+        <button class="gal-card gal-card--32" type="button" data-stage="s2" data-kind="photo" data-caption="Соседние дорожки" data-stage-label="16 мая" data-src="assets/img/gallery/yog18-26.webp" data-alt="Пловец в белой шапочке плывёт по дорожке среди синих и жёлтых разделителей, на заднем плане — соперник">
+          <span class="gal-card__media"><img src="assets/img/gallery/yog18-26.webp" alt="" width="1000" height="666" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Соседние дорожки</span><span class="gal-card__stage">16 мая</span></span>
+        </button>
+        <button class="gal-card gal-card--11" type="button" data-stage="s1" data-kind="photo" data-caption="Под водой после старта" data-stage-label="21 марта" data-src="assets/img/gallery/arer-01.webp" data-alt="Пловчиха скользит под водой после старта, вытянув руки вперёд">
+          <span class="gal-card__media"><img src="assets/img/gallery/arer-01.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Под водой после старта</span><span class="gal-card__stage">21 марта</span></span>
+        </button>
+        <button class="gal-card gal-card--34" type="button" data-stage="s4" data-kind="photo" data-caption="Мощный гребок" data-stage-label="12 декабря" data-src="assets/img/gallery/berlin-800-052-portrait.webp" data-alt="Пловец в тёмной шапочке делает гребок в облаке брызг, на заднем плане — синий разделитель дорожки">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-800-052-portrait.webp" alt="" width="720" height="962" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Мощный гребок</span><span class="gal-card__stage">12 декабря</span></span>
+        </button>
+        <button class="gal-card gal-card--32" type="button" data-stage="s2" data-kind="photo" data-caption="Три дорожки" data-stage-label="16 мая" data-src="assets/img/gallery/berlin-1500-003.webp" data-alt="Трое пловцов на соседних дорожках во время заплыва на 1500 метров">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-1500-003.webp" alt="" width="1000" height="644" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Три дорожки</span><span class="gal-card__stage">16 мая</span></span>
+        </button>
+        <!-- Видео (тест): VK Видео — «Соревнования по плаванию Mad Wave Москва 2026, 11 октября». -->
+        <button class="gal-card gal-card--169 gal-card--video" type="button" data-stage="s3" data-kind="video" data-platform="VK Видео" data-caption="Mad Wave Москва, 3 этап" data-stage-label="17 октября" data-src="assets/img/gallery/video-vk.webp" data-embed="https://vk.com/video_ext.php?oid=-223024829&amp;id=456240500&amp;hd=2&amp;autoplay=1" data-watch="https://vk.com/video-223024829_456240500">
+          <span class="gal-card__media"><img src="assets/img/gallery/video-vk.webp" alt="" width="1000" height="562" loading="lazy" decoding="async"></span>
+          <span class="gal-card__tag">VK Видео</span>
+          <span class="gal-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Mad Wave Москва, 3 этап</span><span class="gal-card__stage">17 октября</span></span>
+        </button>
+        <button class="gal-card gal-card--34" type="button" data-stage="s1" data-kind="photo" data-caption="После заплыва" data-stage-label="21 марта" data-src="assets/img/gallery/arer-03-portrait.webp" data-alt="Улыбающаяся пловчиха в очках и синей шапочке после заплыва">
+          <span class="gal-card__media"><img src="assets/img/gallery/arer-03-portrait.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">После заплыва</span><span class="gal-card__stage">21 марта</span></span>
+        </button>
+        <button class="gal-card gal-card--169" type="button" data-stage="s3" data-kind="photo" data-caption="Последние метры" data-stage-label="17 октября" data-src="assets/img/gallery/berlin-800-029.webp" data-alt="Пловец в чёрной шапочке с красным узором и очках делает гребок на дистанции 800 метров">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-800-029.webp" alt="" width="1000" height="508" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Последние метры</span><span class="gal-card__stage">17 октября</span></span>
+        </button>
+        <button class="gal-card gal-card--169" type="button" data-stage="s4" data-kind="photo" data-caption="Вольный стиль" data-stage-label="12 декабря" data-src="assets/img/gallery/berlin-800-125.webp" data-alt="Пловец в очках с бирюзовыми линзами плывёт вольным стилем, рука над водой">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-800-125.webp" alt="" width="1000" height="594" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Вольный стиль</span><span class="gal-card__stage">12 декабря</span></span>
+        </button>
+        <button class="gal-card gal-card--34" type="button" data-stage="s3" data-kind="photo" data-caption="Гребок вольным стилем" data-stage-label="17 октября" data-src="assets/img/gallery/berlin-800-123-portrait.webp" data-alt="Пловец в тёмной шапочке с красным узором делает гребок вольным стилем, рука поднята над водой">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-800-123-portrait.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Гребок вольным стилем</span><span class="gal-card__stage">17 октября</span></span>
+        </button>
+        <button class="gal-card gal-card--169" type="button" data-stage="s3" data-kind="photo" data-caption="Финишный отрезок" data-stage-label="17 октября" data-src="assets/img/gallery/berlin-1500-002.webp" data-alt="Пловец на гребке поднимает руку над водой, внизу — сине-белый разделитель дорожки">
+          <span class="gal-card__media"><img src="assets/img/gallery/berlin-1500-002.webp" alt="" width="1000" height="528" loading="lazy" decoding="async"></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">Финишный отрезок</span><span class="gal-card__stage">17 октября</span></span>
+        </button>
+        <!-- Видео (тест): YouTube Shorts — «IV этап московских соревнований по плаванию Mad Wave Москва 2026». -->
+        <button class="gal-card gal-card--916 gal-card--video" type="button" data-stage="s4" data-kind="video" data-platform="YouTube" data-caption="IV этап Mad Wave Москва 2026" data-stage-label="12 декабря" data-src="assets/img/gallery/video-youtube.webp" data-embed="https://www.youtube.com/embed/maAbAsXk5gc?autoplay=1&amp;playsinline=1&amp;rel=0" data-watch="https://www.youtube.com/shorts/maAbAsXk5gc">
+          <span class="gal-card__media"><img src="assets/img/gallery/video-youtube.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></span>
+          <span class="gal-card__tag">YouTube</span>
+          <span class="gal-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="gal-card__shade" aria-hidden="true"></span>
+          <span class="gal-card__meta"><span class="gal-card__cap">IV этап Mad Wave Москва 2026</span><span class="gal-card__stage">12 декабря</span></span>
+        </button>
+      </div>
+      <button class="gal-more" type="button" data-gal-more hidden>Смотреть ещё</button>
+    </div>
+  </section>
+
+  <section class="kon" id="contact" aria-labelledby="kon-h">
+    <div class="wrap">
+      <p class="kon__kicker">Контакты</p>
+      <h2 class="kon__title" id="kon-h">Связаться с <span class="kon__plate">организаторами</span></h2>
+      <p class="kon__lead">По вопросам участия и регистрации звоните или пишите — отвечаем в рабочие дни.</p>
+
+      <div class="kon__grid">
+        <div class="kon__left">
+          <dl class="kon__rows">
+            <div class="kon__row">
+              <dt>Телефон</dt>
+              <dd><a href="tel:+74959695132">+7 (495) 969-5132</a> <span>доб. 1</span></dd>
+            </div>
+            <div class="kon__row">
+              <dt>Почта</dt>
+              <dd><a href="mailto:info@swim4you.ru">info@swim4you.ru</a></dd>
+            </div>
+            <div class="kon__row">
+              <dt>Адрес</dt>
+              <dd>Москва, ул. Маршала Катукова, 22<br>ДС «Янтарь», м. Строгино<br>Пн - Пт 9:00 - 20:00</dd>
+            </div>
+          </dl>
+          <p class="kon__note">© 2026 domen.ru · <a href="https://swim4you.ru/p/politika-konfidencialnosti">Политика конфиденциальности</a></p>
+        </div>
+
+        <div class="kon__soc">
+          <p class="kon__soc__title">Мы в соцсетях</p>
+          <div class="kon__soc__grid">
+            <a class="kon-soc" href="https://t.me/yoswim" target="_blank" rel="noopener">
+              <span class="kon-soc__ico" aria-hidden="true"><svg viewBox="0 0 35 35" fill="currentColor"><path d="M17.5 35C27.1673 35 35 27.1673 35 17.5C35 7.83271 27.1673 0 17.5 0C7.83271 0 0 7.83271 0 17.5C0 27.1673 7.83271 35 17.5 35ZM8.00771 17.1208L24.8806 10.6152C25.6638 10.3323 26.3477 10.8063 26.094 11.9904L26.0954 11.989L23.2225 25.5238C23.0096 26.4833 22.4394 26.7167 21.6417 26.2646L17.2667 23.0402L15.1565 25.0731C14.9231 25.3065 14.7263 25.5033 14.2742 25.5033L14.5848 21.051L22.6931 13.7258C23.046 13.4152 22.6144 13.2402 22.1492 13.5494L12.129 19.8581L7.80938 18.5106C6.87167 18.2131 6.85125 17.5729 8.00771 17.1208V17.1208Z"/></svg></span>
+              <span class="kon-soc__name">Telegram <small>@yoswim</small></span>
+            </a>
+            <a class="kon-soc" href="https://vk.ru/swim4you" target="_blank" rel="noopener">
+              <span class="kon-soc__ico" aria-hidden="true"><svg viewBox="0 0 35 35" fill="currentColor"><path d="M17.4546 0C7.815 0 0 7.83499 0 17.5C0 27.165 7.815 35 17.4546 35C27.0941 35 34.9091 27.165 34.9091 17.5C34.9091 7.83499 27.0941 0 17.4546 0ZM26.3084 19.3927C27.122 20.1894 27.9826 20.9391 28.713 21.8182C29.0365 22.207 29.3415 22.6091 29.5736 23.0613C29.905 23.7062 29.6058 24.4134 29.0301 24.4517L25.4542 24.4509C24.5307 24.5276 23.7957 24.1541 23.1761 23.5211C22.6815 23.0166 22.2225 22.4777 21.7461 21.956C21.5515 21.7419 21.3465 21.5403 21.1022 21.3817C20.6148 21.0637 20.1912 21.1611 19.9119 21.6717C19.6273 22.1913 19.5623 22.767 19.5352 23.3453C19.4962 24.1906 19.242 24.4116 18.3959 24.4513C16.5882 24.5362 14.8729 24.2612 13.2787 23.3474C11.8723 22.5414 10.7838 21.4039 9.83526 20.116C7.9882 17.6053 6.57363 14.8497 5.30261 12.0149C5.01655 11.3765 5.22583 11.0349 5.9283 11.0217C7.09539 10.9991 8.26248 11.002 9.42956 11.0206C9.90454 11.0281 10.2188 11.3006 10.4013 11.75C11.032 13.3057 11.8052 14.7859 12.7741 16.1587C13.0323 16.5243 13.2958 16.8888 13.6712 17.147C14.0854 17.432 14.4011 17.3378 14.5965 16.8741C14.7215 16.5794 14.7754 16.2643 14.8025 15.9485C14.8954 14.8669 14.9065 13.7855 14.7457 12.7081C14.6458 12.0339 14.2676 11.5985 13.5972 11.471C13.2558 11.4062 13.3058 11.2795 13.4719 11.084C13.7601 10.746 14.0301 10.5369 14.5697 10.5369L18.6099 10.5362C19.2466 10.6615 19.3895 10.9479 19.4759 11.591L19.4795 16.0925C19.472 16.3413 19.6041 17.0789 20.0498 17.2418C20.4069 17.36 20.6426 17.0728 20.8562 16.8462C21.8251 15.8153 22.5154 14.5987 23.1336 13.3394C23.4064 12.784 23.6418 12.2094 23.8703 11.6336C24.0403 11.2079 24.3046 10.9984 24.7839 11.0056L28.6744 11.0102C28.789 11.0102 28.9055 11.0113 29.019 11.031C29.6747 11.1434 29.8543 11.4263 29.6515 12.0676C29.3322 13.0751 28.7119 13.9144 28.1055 14.7559C27.4555 15.6567 26.7623 16.5261 26.1188 17.4309C25.5274 18.258 25.5742 18.6744 26.3084 19.3927Z"/></svg></span>
+              <span class="kon-soc__name">VK <small>swim4you</small></span>
+            </a>
+            <a class="kon-soc" href="https://vkvideo.ru/@swim4you" target="_blank" rel="noopener">
+              <span class="kon-soc__ico" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#FF9F43"></circle><path fill="#071031" fill-rule="evenodd" d="M10.5 12.3c0-1.68 0-2.52.327-3.162a3 3 0 0 1 1.311-1.311C12.78 7.5 13.62 7.5 15.3 7.5c1.82 0 2.73 0 3.425.354a3.25 3.25 0 0 1 1.42 1.42c.355.696.355 1.606.355 3.426v2.6c0 1.82 0 2.73-.354 3.425a3.25 3.25 0 0 1-1.42 1.42c-.696.355-1.606.355-3.426.355-1.68 0-2.52 0-3.162-.327a3 3 0 0 1-1.311-1.311C10.5 18.22 10.5 17.38 10.5 15.7v-3.4Zm6.728.857c.452.271.679.407.755.583a.6.6 0 0 1 0 .48c-.076.176-.303.312-.755.583l-1.774 1.065c-.476.285-.714.428-.91.41a.6.6 0 0 1-.428-.243C14 15.877 14 15.6 14 15.045v-2.13c0-.554 0-.832.116-.99a.6.6 0 0 1 .428-.243c.196-.018.434.125.91.41l1.774 1.065ZM9 12.2c0-1.82 0-2.73.354-3.426a3.25 3.25 0 0 1 1.077-1.218c-.475.048-.838.136-1.156.298a3.25 3.25 0 0 0-1.42 1.42C7.5 9.97 7.5 10.88 7.5 12.7v2.6c0 1.82 0 2.73.354 3.425a3.25 3.25 0 0 0 1.42 1.42c.319.163.682.25 1.157.299a3.25 3.25 0 0 1-1.077-1.219C9 18.53 9 17.62 9 15.8v-3.6Z" clip-rule="evenodd"></path></svg></span>
+              <span class="kon-soc__name">VK Видео <small>трансляции этапов</small></span>
+            </a>
+            <a class="kon-soc" href="https://max.ru/swim4you" target="_blank" rel="noopener">
+              <span class="kon-soc__ico" aria-hidden="true"><svg viewBox="0 0 720 720" fill="currentColor"><path d="M350.4,9.6C141.8,20.5,4.1,184.1,12.8,390.4c3.8,90.3,40.1,168,48.7,253.7,2.2,22.2-4.2,49.6,21.4,59.3,31.5,11.9,79.8-8.1,106.2-26.4,9-6.1,17.6-13.2,24.2-22,27.3,18.1,53.2,35.6,85.7,43.4,143.1,34.3,299.9-44.2,369.6-170.3C799.6,291.2,622.5-4.6,350.4,9.6h0ZM269.4,504c-11.3,8.8-22.2,20.8-34.7,27.7-18.1,9.7-23.7-.4-30.5-16.4-21.4-50.9-24-137.6-11.5-190.9,16.8-72.5,72.9-136.3,150-143.1,78-6.9,150.4,32.7,183.1,104.2,72.4,159.1-112.9,316.2-256.4,218.6h0Z"/></svg></span>
+              <span class="kon-soc__name">MAX <small>swim4you</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mw-backdrop" hidden></div>
+<aside class="mw-menu" id="mw-menu" aria-label="Меню" hidden>
+  <div class="mw-menu__head">
+    <img class="mw-menu__logo" src="build-docs/logo_example.png" alt="MAD WAVE" width="83" height="70">
+    <button class="mw-menu__close" type="button" aria-label="Закрыть меню"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <p class="mw-menu__kicker">Меню</p>
+  <nav class="mw-menu__nav" aria-label="Полное меню">
+    <a class="mw-menu__link" href="#about"><span class="mw-menu__no">01</span><span>О соревнованиях</span></a>
+    <a class="mw-menu__link" href="#advantages"><span class="mw-menu__no">02</span><span>Преимущества участия</span></a>
+    <a class="mw-menu__link" href="#divisions"><span class="mw-menu__no">03</span><span>Дивизионы</span></a>
+    <a class="mw-menu__link" href="#calendar"><span class="mw-menu__no">04</span><span>Календарь 2027</span></a>
+    <a class="mw-menu__link" href="#docs"><span class="mw-menu__no">05</span><span>Документы</span></a>
+    <a class="mw-menu__link" href="#audiences"><span class="mw-menu__no">06</span><span>Участникам и родителям</span></a>
+    <a class="mw-menu__link" href="#gallery"><span class="mw-menu__no">07</span><span>Галерея</span></a>
+    <a class="mw-menu__link" href="#contact"><span class="mw-menu__no">08</span><span>Контакты</span></a>
+  </nav>
+  <a class="btn mw-menu__cta" href="https://swim4you.ru/auth/registration" target="_blank" rel="noopener">Зарегистрироваться</a>
+  <div class="mw-menu__contacts">
+    <a href="tel:+74959695132">+7 (495) 969-5132 (доб. 1)</a>
+    <a href="mailto:info@swim4you.ru">info@swim4you.ru</a>
+    <p>Москва, ул. Маршала Катукова, 22, ДС «Янтарь» (м. Строгино)</p>
+  </div>
+  <div class="mw-menu__legal"><a href="privacy.html">Политика конфиденциальности</a></div>
+</aside>
+
+<!-- Лайтбокс галереи: фото или встроенный плеер (YouTube / Rutube / VK Видео). Открывается кликом по карточке;
+     iframe создаётся скриптом при открытии и удаляется при закрытии, поэтому видео не играет в фоне. -->
+<div class="gal-lb" id="gal-lb" role="dialog" aria-modal="true" aria-label="Просмотр галереи" hidden>
+  <div class="gal-lb__top">
+    <p class="gal-lb__count" data-lb-count>01 / 16</p>
+    <button class="gal-lb__close" type="button" data-lb-close aria-label="Закрыть просмотр"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="gal-lb__stage" data-lb-stage></div>
+  <div class="gal-lb__bar">
+    <button class="gal-lb__nav" type="button" data-lb-step="-1" aria-label="Предыдущее"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M17 6H2M7 1.5 2.5 6 7 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="gal-lb__info">
+      <p class="gal-lb__meta" data-lb-meta></p>
+      <p class="gal-lb__cap" data-lb-cap></p>
+      <a class="gal-lb__ext" data-lb-ext href="#" target="_blank" rel="noopener" hidden>Открыть в&nbsp;<span data-lb-ext-name></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2H10v6.5M10 2 2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <button class="gal-lb__nav" type="button" data-lb-step="1" aria-label="Следующее"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js?v=2"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+/* Ближайший этап: первая карточка с датой в будущем получает метку «Ближайший старт». */
+(function () {
+  var now = new Date();
+  document.querySelectorAll('.mw-stage').forEach(function (card) {
+    if (!document.querySelector('.mw-stage.is-next') && new Date(card.dataset.date + 'T00:00:00') > now) {
+      card.classList.add('is-next');
+      var head = card.querySelector('.mw-stage__head');
+      var tag = document.createElement('span');
+      tag.className = 'mw-stage__next';
+      tag.textContent = 'Ближайший старт';
+      head.insertBefore(tag, head.querySelector('.mw-stage__badge'));
+    }
+  });
+})();
+/* Нижняя полоса: выделение переходит к следующему пункту по таймеру и к тому, на который наведён указатель,
+   фокус или тап. На телефоне полоса — слайдер (scroll-snap): свайп листает, таймер прокручивает к следующему,
+   красная черта едет за активным слайдом. При reduced motion таймер не запускается. Без JS активен первый пункт. */
+(function () {
+  var list = document.querySelector('.mw-features');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+  var dash = list.querySelector('.mw-features__dash');
+  var i = 0, timer = null, raf = 0;
+  function scrollable() { return list.scrollWidth > list.clientWidth + 2; }
+  function paint() {
+    items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+    if (dash) {
+      var it = items[i];
+      var wrapped = items.some(function (li) { return li.offsetTop !== items[0].offsetTop; });
+      var pad = parseFloat(getComputedStyle(it).paddingLeft) || 0;
+      dash.style.transform = 'translate(' + (it.offsetLeft + pad) + 'px, ' + (wrapped ? it.offsetTop - 2 : 0) + 'px)';
+    }
+  }
+  function goTo() {
+    if (!scrollable()) return;
+    var it = items[i];
+    list.scrollTo({ left: it.offsetLeft - (list.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  function set(n, keepScroll) {
+    i = (n + items.length) % items.length;
+    paint();
+    if (!keepScroll) goTo();
+  }
+  function start() { clearInterval(timer); timer = setInterval(function () { set(i + 1); }, 3200); }
+  items.forEach(function (li, k) {
+    li.addEventListener('pointerenter', function () { set(k); start(); });
+    li.addEventListener('focusin', function () { set(k); start(); });
+    li.addEventListener('click', function () { set(k); start(); });
+  });
+  list.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      if (!scrollable()) return;
+      var c = list.scrollLeft + list.clientWidth / 2, best = i, bd = Infinity;
+      items.forEach(function (li, k) {
+        var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c);
+        if (d < bd) { bd = d; best = k; }
+      });
+      if (best !== i) set(best, true);
+    });
+  }, { passive: true });
+  ['pointerdown', 'touchstart'].forEach(function (ev) { list.addEventListener(ev, function () { clearInterval(timer); }, { passive: true }); });
+  ['pointerup', 'touchend', 'touchcancel', 'pointercancel'].forEach(function (ev) { list.addEventListener(ev, function () { start(); }, { passive: true }); });
+  set(0, true);
+  window.addEventListener('resize', function () { paint(); goTo(); });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+})();
+/* Слайд-меню: открытие по гамбургеру, закрытие по крестику, фону, Esc и клику по якорю;
+   фокус переходит на крестик и возвращается на гамбургер, Tab не уходит из панели. */
+(function () {
+  var root = document.documentElement;
+  var burger = document.querySelector('.mw-burger');
+  var menu = document.getElementById('mw-menu');
+  var backdrop = document.querySelector('.mw-backdrop');
+  if (!burger || !menu || !backdrop) return;
+  var closeBtn = menu.querySelector('.mw-menu__close');
+  var timer = null;
+  function open() {
+    clearTimeout(timer);
+    menu.hidden = false;
+    backdrop.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('mw-menu-open'); }); });
+    burger.setAttribute('aria-expanded', 'true');
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    if (!root.classList.contains('mw-menu-open')) return;
+    root.classList.remove('mw-menu-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.focus();
+    timer = setTimeout(function () { menu.hidden = true; backdrop.hidden = true; }, 520);
+  }
+  burger.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (!root.classList.contains('mw-menu-open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = menu.querySelectorAll('a[href], button');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  menu.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', close); });
+})();
+/* Два дивизиона: блоки всплывают, когда секция входит в экран. Без JS и при reduced motion — сразу видимы. */
+(function () {
+  var cards = document.querySelectorAll('.dv-card');
+  if (!cards.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('dv-js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.25 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+/* Календарь: клик по дате или прокрутка слайдера меняют активную дату и блок информации под ней.
+   Активной становится плитка, к позиции которой (с учётом scroll-padding) ближе всего прокрутка;
+   у конца ленты, где несколько последних плиток упираются в один предел, побеждает левая из них.
+   Клик по плитке дополнительно подкручивает слайдер так, чтобы плитка встала к левому краю. */
+(function () {
+  var slider = document.querySelector('[data-cal]');
+  if (!slider) return;
+  var tiles = Array.prototype.slice.call(slider.querySelectorAll('[data-cal-to]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-cal-for]'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var raf = 0, lock = 0, lockTimer = 0;
+  function countdown(panel) {
+    var box = panel.querySelector('[data-cal-count]');
+    if (!box) return;
+    var date = new Date(panel.getAttribute('data-cal-date') + 'T00:00:00');
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    var days = Math.round((date - now) / 86400000);
+    if (days < 0) { box.innerHTML = '<p class="cal-count__label">Этап прошёл</p>'; return; }
+    if (days === 0) { box.innerHTML = '<p class="cal-count__label">Старт сегодня</p>'; return; }
+    var n = days % 100, n1 = days % 10;
+    var unit = (n > 10 && n < 20) ? 'дней' : (n1 === 1 ? 'день' : (n1 >= 2 && n1 <= 4 ? 'дня' : 'дней'));
+    box.innerHTML = '<p class="cal-count__label">До старта</p><p class="cal-count__num">' + days + '</p><p class="cal-count__unit">' + unit + '</p>';
+  }
+  panels.forEach(function (panel, i) {
+    countdown(panel);
+    /* у каждой панели свой clipPath для волны на кнопке: одинаковые id в скрытых панелях ломают обрезку */
+    var clip = panel.querySelector('clipPath');
+    var white = panel.querySelector('.mw-btn__white');
+    if (clip && white) {
+      var id = 'mw-wave-clip-cal-' + (i + 1);
+      clip.id = id;
+      white.style.clipPath = 'url(#' + id + ')';
+    }
+  });
+  function set(key) {
+    tiles.forEach(function (t) {
+      var on = t.getAttribute('data-cal-to') === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-cal-for') !== key; });
+  }
+  function maxScroll() { return Math.max(0, slider.scrollWidth - slider.clientWidth); }
+  function inset() {
+    var cs = getComputedStyle(slider);
+    return parseFloat(cs.scrollPaddingLeft) || parseFloat(cs.paddingLeft) || 0;
+  }
+  /* позиция прокрутки, при которой левый край плитки стоит на отступе scroll-padding */
+  function target(t) {
+    var x = slider.scrollLeft + (t.getBoundingClientRect().left - slider.getBoundingClientRect().left) - inset();
+    return Math.max(0, Math.min(maxScroll(), x));
+  }
+  function nearest() {
+    var x = slider.scrollLeft, bd = Infinity, cands = [];
+    tiles.forEach(function (t) {
+      var d = Math.abs(target(t) - x);
+      if (d < bd - 0.5) { bd = d; cands = [t]; }
+      else if (d <= bd + 0.5) { cands.push(t); }
+    });
+    /* при равенстве (конец ленты, где две последние плитки упираются в предел) оставляем текущую активную */
+    for (var i = 0; i < cands.length; i++) if (cands[i].classList.contains('is-active')) return cands[i];
+    return cands[0];
+  }
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () {
+      set(t.getAttribute('data-cal-to'));
+      if (maxScroll() <= 1) return;
+      var x = target(t);
+      if (Math.abs(slider.scrollLeft - x) < 1) return;
+      lock = 1;
+      slider.scrollTo({ left: x, behavior: reduce.matches ? 'auto' : 'smooth' });
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(function () { lock = 0; }, 1500);
+    });
+  });
+  slider.addEventListener('scrollend', function () { lock = 0; clearTimeout(lockTimer); });
+  slider.addEventListener('scroll', function () {
+    if (lock || raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      if (lock) return;
+      var best = nearest();
+      if (!best.classList.contains('is-active')) set(best.getAttribute('data-cal-to'));
+    });
+  }, { passive: true });
+})();
+/* Галерея: фильтр по этапам и появление карточек при прокрутке. Скрытые фильтром карточки получают hidden
+   и выпадают из колонок — masonry пересобирается сам. При reduced motion карточки видны сразу, без анимации. */
+(function () {
+  var gal = document.querySelector('.gal');
+  if (!gal) return;
+  var chips = Array.prototype.slice.call(gal.querySelectorAll('[data-gal-filter]'));
+  var cards = Array.prototype.slice.call(gal.querySelectorAll('.gal-card'));
+  var moreBtn = gal.querySelector('[data-gal-more]');
+  var countEl = gal.querySelector('[data-gal-count]');
+  var liveEl = gal.querySelector('[data-gal-live]');
+  var labels = { all: 'Все старты', s1: '21 марта', s2: '16 мая', s3: '17 октября', s4: '12 декабря' };
+  var STEP = 8;
+  var current = 'all';
+  var limit = STEP;
+  function countText(list) {
+    var photo = 0, video = 0;
+    list.forEach(function (c) { if (c.getAttribute('data-kind') === 'video') video += 1; else photo += 1; });
+    return photo + ' фото' + (video ? ' · ' + video + ' видео' : '');
+  }
+  function matched() {
+    return cards.filter(function (c) { return current === 'all' || c.getAttribute('data-stage') === current; });
+  }
+  function render() {
+    var list = matched();
+    var shown = list.slice(0, limit);
+    cards.forEach(function (c) { c.hidden = shown.indexOf(c) === -1; });
+    var text = countText(list);
+    if (countEl) countEl.textContent = text;
+    if (moreBtn) moreBtn.hidden = shown.length >= list.length;
+    if (liveEl) liveEl.textContent = (current === 'all' ? labels.all : 'Этап ' + labels[current]) + ': ' + text;
+  }
+  function apply(key) {
+    current = key;
+    limit = STEP;
+    chips.forEach(function (ch) {
+      var on = ch.getAttribute('data-gal-filter') === key;
+      ch.classList.toggle('is-active', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  }
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () { apply(ch.getAttribute('data-gal-filter')); });
+  });
+  if (moreBtn) moreBtn.addEventListener('click', function () { limit += STEP; render(); });
+  render();
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('gal-js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+})();
+/* Лайтбокс галереи: клик по карточке открывает фото или плеер (YouTube / Rutube / VK Видео); закрытие —
+   Esc, крестик или клик мимо кадра; стрелки и кнопки листают видимые (после фильтра) карточки по кругу.
+   iframe создаётся только при открытии и удаляется при закрытии/переключении, так что видео не играет в фоне. */
+(function () {
+  var lb = document.getElementById('gal-lb');
+  if (!lb) return;
+  var all = Array.prototype.slice.call(document.querySelectorAll('.gal-card'));
+  if (!all.length) return;
+  var stage = lb.querySelector('[data-lb-stage]');
+  var countEl = lb.querySelector('[data-lb-count]');
+  var metaEl = lb.querySelector('[data-lb-meta]');
+  var capEl = lb.querySelector('[data-lb-cap]');
+  var extEl = lb.querySelector('[data-lb-ext]');
+  var extName = lb.querySelector('[data-lb-ext-name]');
+  var prevBtn = lb.querySelector('[data-lb-step="-1"]');
+  var nextBtn = lb.querySelector('[data-lb-step="1"]');
+  var closeBtn = lb.querySelector('.gal-lb__close');
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var list = [], idx = 0, opener = null, hideTimer = 0;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function preload(i) {
+    var c = list[(i + list.length) % list.length];
+    if (!c || c.getAttribute('data-kind') === 'video') return;
+    var im = new Image();
+    im.src = c.getAttribute('data-src');
+  }
+  function render() {
+    var card = list[idx];
+    if (!card) return;
+    stage.textContent = '';
+    var kind = card.getAttribute('data-kind');
+    var platform = card.getAttribute('data-platform') || '';
+    var stageLabel = card.getAttribute('data-stage-label') || '';
+    var cap = card.getAttribute('data-caption') || '';
+    if (kind === 'video') {
+      var wrap = document.createElement('div');
+      wrap.className = 'gal-lb__video' + (card.classList.contains('gal-card--916') ? ' gal-lb__video--portrait' : '');
+      var fr = document.createElement('iframe');
+      fr.src = card.getAttribute('data-embed');
+      fr.title = cap + ' — ' + platform;
+      fr.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write';
+      fr.setAttribute('allowfullscreen', '');
+      fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      wrap.appendChild(fr);
+      stage.appendChild(wrap);
+      metaEl.textContent = 'Видео · ' + platform + ' · ' + stageLabel;
+      extEl.href = card.getAttribute('data-watch') || '#';
+      extName.textContent = platform;
+      extEl.hidden = false;
+    } else {
+      var img = document.createElement('img');
+      img.className = 'gal-lb__img';
+      img.src = card.getAttribute('data-src');
+      img.alt = card.getAttribute('data-alt') || cap;
+      img.decoding = 'async';
+      stage.appendChild(img);
+      metaEl.textContent = 'Фото · ' + stageLabel;
+      extEl.hidden = true;
+      extEl.removeAttribute('href');
+    }
+    capEl.textContent = cap;
+    countEl.innerHTML = '<b>' + pad(idx + 1) + '</b> / ' + pad(list.length);
+    var multi = list.length > 1;
+    prevBtn.disabled = !multi;
+    nextBtn.disabled = !multi;
+    prevBtn.hidden = !multi;
+    nextBtn.hidden = !multi;
+    preload(idx - 1);
+    preload(idx + 1);
+  }
+  function step(dir) {
+    if (list.length < 2) return;
+    idx = (idx + dir + list.length) % list.length;
+    render();
+  }
+  function open(card) {
+    clearTimeout(hideTimer);
+    list = all.filter(function (c) { return !c.hidden; });
+    idx = Math.max(0, list.indexOf(card));
+    opener = card;
+    var sbw = window.innerWidth - root.clientWidth;
+    if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+    render();
+    lb.hidden = false;
+    root.classList.add('gal-open');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { lb.classList.add('is-open'); });
+    });
+    closeBtn.focus();
+  }
+  function close() {
+    if (lb.hidden || !lb.classList.contains('is-open')) return;
+    lb.classList.remove('is-open');
+    root.classList.remove('gal-open');
+    document.body.style.paddingRight = '';
+    stage.textContent = '';
+    hideTimer = setTimeout(function () { lb.hidden = true; }, reduce.matches ? 0 : 300);
+    var back = opener;
+    opener = null;
+    if (back && document.contains(back) && !back.hidden) back.focus();
+  }
+  function onKey(e) {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.slice.call(lb.querySelectorAll('button:not([hidden]):not(:disabled), a[href]:not([hidden])'));
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], active = document.activeElement;
+    if (e.shiftKey && (active === first || !lb.contains(active))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (active === last || !lb.contains(active))) { e.preventDefault(); first.focus(); }
+  }
+  all.forEach(function (card) {
+    card.addEventListener('click', function () { open(card); });
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === stage) close();
+  });
+  Array.prototype.slice.call(lb.querySelectorAll('[data-lb-close]')).forEach(function (b) {
+    b.addEventListener('click', close);
+  });
+  prevBtn.addEventListener('click', function () { step(-1); });
+  nextBtn.addEventListener('click', function () { step(1); });
+  document.addEventListener('keydown', onKey);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/*
+  taste-skill moments.css — the scroll-in layer: a block rises a little as it enters
+  the viewport, once. Linked after motion.css; assets/moments/moments.js tags the
+  section children [data-reveal] and adds .m-reveal to <html>. Without the script,
+  under reduced motion or in print the page stands as written: the hiding rules live
+  inside html.m-reveal within a screen/no-preference window, so nothing is hidden
+  outside it.
+*/
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-reveal [data-reveal]:not(.is-in) { opacity: 0; }
+  html.m-reveal [data-reveal].is-in {
+    opacity: 1;
+    animation: m-rise 640ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: var(--m-delay, 0ms);
+  }
+}
+
+@keyframes m-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}

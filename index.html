@@ -186,9 +186,8 @@
 @keyframes mw-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* Два дивизиона: два блока с фоновым изображением. Заголовок, подпись и текст — внутри блока;
-   в левом блоке контент слева, в правом — справа. Слоты под фото заказчика: раскомментировать --dv-img
-   и положить файлы assets/img/divisions/amateurs.jpg («MAD WAVE Москва») и assets/img/divisions/pro.jpg
-   («MAD WAVE ПРО Москва»). Пока файлов нет — плоский navy; поверх изображения — затемнение под белый текст.
+   в левом блоке контент слева, в правом — справа. Фоны: assets/img/divisions/amateurs.jpg («MAD WAVE Москва»)
+   и assets/img/divisions/pro.jpg («MAD WAVE ПРО Москва»); поверх изображения — затемнение под белый текст.
    Декор: красная плашка в заголовке, красная черта, пунктир «каната» сверху, призрачное слово в углу.
    Hover: блок приподнимается, изображение приближается, черта вытягивается. Появление: блоки всплывают
    при входе секции в экран (только с JS; при reduced motion — сразу видимы). */
@@ -202,8 +201,8 @@ main > section.dv { height: auto; padding: 96px 0 64px; background: var(--bg); }
 .dv-card__media::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--dv-img, none); background-size: cover; background-position: center; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
 .dv-card__media::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 14, 34, .84) 0%, rgba(10, 14, 34, .5) 55%, rgba(10, 14, 34, .22) 100%); }
 .dv-card--pro .dv-card__media::after { background: linear-gradient(270deg, rgba(10, 14, 34, .84) 0%, rgba(10, 14, 34, .5) 55%, rgba(10, 14, 34, .22) 100%); }
-.dv-card--amateurs { --dv-bg: var(--p-inv-bg); /* --dv-img: url("assets/img/divisions/amateurs.jpg"); */ }
-.dv-card--pro { --dv-bg: #293061; /* --dv-img: url("assets/img/divisions/pro.jpg"); */ }
+.dv-card--amateurs { --dv-bg: var(--p-inv-bg); --dv-img: url("assets/img/divisions/amateurs.jpg"); }
+.dv-card--pro { --dv-bg: #293061; --dv-img: url("assets/img/divisions/pro.jpg"); }
 .dv-card__body { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; max-width: 440px; }
 .dv-card--pro .dv-card__body { align-items: flex-end; }
 .dv-card__label { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
@@ -694,7 +693,7 @@ main > .kon::before { content: ""; position: absolute; inset: 0; pointer-events:
         <div class="wrap nav__bar mw-nav__bar">
           <a class="skip-link" href="#top">Перейти к содержанию</a>
           <div class="mw-nav__left">
-            <a class="mw-logo" href="#top"><img src="build-docs/logo_example.png" alt="MAD WAVE" width="83" height="70"></a>
+            <a class="mw-logo" href="#top"><img src="assets/img/logo.png" alt="MAD WAVE" width="83" height="70"></a>
             <nav class="nav__links mw-links" aria-label="Разделы">
               <div class="nav__item"><a class="nav__link" href="#divisions">Дивизионы</a></div>
               <div class="nav__item"><a class="nav__link" href="#calendar">Календарь</a></div>
@@ -1119,7 +1118,7 @@ main > .kon::before { content: ""; position: absolute; inset: 0; pointer-events:
 <div class="mw-backdrop" hidden></div>
 <aside class="mw-menu" id="mw-menu" aria-label="Меню" hidden>
   <div class="mw-menu__head">
-    <img class="mw-menu__logo" src="build-docs/logo_example.png" alt="MAD WAVE" width="83" height="70">
+    <img class="mw-menu__logo" src="assets/img/logo.png" alt="MAD WAVE" width="83" height="70">
     <button class="mw-menu__close" type="button" aria-label="Закрыть меню"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <p class="mw-menu__kicker">Меню</p>
